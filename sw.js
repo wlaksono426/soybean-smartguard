@@ -1,10 +1,12 @@
 
-const CACHE_NAME = "smartguard-v1";
+const CACHE_NAME = "smartguard-v2";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
-  "./manifest.json"
+  "./manifest.json",
+  "./icon-192.svg",
+  "./icon-512.svg"
 ];
 
 self.addEventListener("install", event => {
