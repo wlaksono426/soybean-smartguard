@@ -61,6 +61,7 @@ a{color:var(--green2)}
  .detail-title{font-size:22px}
 }
 </style>
+<link rel="manifest" href="./manifest.json">
 </head>
 <body>
 <header>
@@ -559,6 +560,19 @@ function closeDetail(){
 search.addEventListener("input",renderSearch);
 showCategories();
 count.textContent=entries.length+" informasi tersedia";
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js")
+      .then(function(registration) {
+        console.log("SmartGuard PWA aktif:", registration.scope);
+      })
+      .catch(function(error) {
+        console.error("PWA gagal:", error);
+      });
+  });
+}
 </script>
 </body>
 </html>
