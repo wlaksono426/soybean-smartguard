@@ -5,669 +5,560 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#174b32">
-<title>Soybean SmartGuard | Panduan Hama Kedelai</title>
-
+<title>Soybean SmartGuard | Panduan Kedelai</title>
 <style>
-:root{
- --green:#174b32;
- --green2:#26784d;
- --bg:#f2f7f2;
- --ink:#203127;
- --muted:#68766d;
- --line:#dce7de;
-}
+:root{--green:#174b32;--green2:#26784d;--bg:#f2f7f2;--ink:#203127;--muted:#68766d;--line:#dce7de}
 *{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--ink);
- font-family:Arial,sans-serif;
- line-height:1.55;
-}
-header{
- background:linear-gradient(135deg,#123d29,#26784d);
- color:white;
- padding:28px 18px 34px;
-}
-.wrap{max-width:850px;margin:auto;padding:0 16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.55}
+header{background:linear-gradient(135deg,#123d29,#26784d);color:white;padding:28px 18px 34px}
+.wrap{max-width:900px;margin:auto;padding:0 16px}
 .brand{font-size:12px;letter-spacing:2px;font-weight:bold;color:#cce8d3}
 h1{font-size:29px;line-height:1.2;margin:9px 0}
 header p{margin:8px 0 0;color:#e0eee4}
-.header-tag{
- display:inline-block;
- background:#ffffff20;
- border:1px solid #ffffff40;
- padding:6px 11px;
- border-radius:20px;
- font-size:12px;
- margin-top:15px;
-}
+.header-tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff40;padding:6px 11px;border-radius:20px;font-size:12px;margin-top:15px}
 main{padding:22px 0 45px}
-.searchbox{
- background:white;
- border:1px solid var(--line);
- border-radius:16px;
- padding:18px;
- box-shadow:0 3px 12px #183b2410;
-}
+.searchbox,.panel,.category-card,.item-card,.empty{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #183b2410}
+.searchbox{padding:18px}
 .searchbox label{font-weight:bold;display:block;margin-bottom:9px;font-size:17px}
-input{
- width:100%;
- padding:16px;
- border:2px solid #cbd9ce;
- border-radius:12px;
- font-size:17px;
- outline:none;
-}
+input{width:100%;padding:16px;border:2px solid #cbd9ce;border-radius:12px;font-size:17px;outline:none}
 input:focus{border-color:var(--green2)}
 .hint{font-size:13px;color:var(--muted);margin:8px 0 0}
-.heading-row{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- margin:24px 0 12px;
-}
+.heading-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 12px}
 .heading-row h2{font-size:19px;margin:0}
 .count{font-size:12px;color:var(--muted)}
-.results{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:11px;
-}
-.pest{
- background:white;
- border:1px solid var(--line);
- border-left:5px solid var(--green2);
- border-radius:12px;
- padding:15px;
- text-align:left;
- cursor:pointer;
- color:var(--ink);
- min-height:82px;
- transition:.15s;
-}
-.pest:hover,.pest:focus{
- border-color:var(--green2);
- background:#eaf5ed;
-}
-.pest strong{display:block;color:var(--green);font-size:16px}
-.pest small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
-.pest .arrow{float:right;color:var(--green2);font-size:19px}
-.empty{
- background:white;
- border:1px solid var(--line);
- border-radius:12px;
- padding:17px;
- margin-top:12px;
-}
-.panel{
- display:none;
- background:white;
- border:1px solid var(--line);
- border-radius:16px;
- padding:19px;
- margin-top:20px;
-}
+.categories,.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.category-card,.item-card{width:100%;text-align:left;cursor:pointer;color:var(--ink);padding:17px;transition:.15s}
+.category-card{min-height:145px;border-left:6px solid var(--green2)}
+.category-card:hover,.item-card:hover{background:#eaf5ed;border-color:var(--green2)}
+.category-icon{font-size:27px}
+.category-card strong{display:block;color:var(--green);font-size:18px;margin-top:7px}
+.category-card small,.item-card small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.item-card{min-height:82px;border-left:5px solid var(--green2)}
+.item-card strong{display:block;color:var(--green);font-size:16px}
+.item-card .arrow{float:right;color:var(--green2);font-size:20px}
+.empty{padding:17px;margin-top:12px}
+.panel{display:none;padding:19px;margin-top:20px}
 .panel.show{display:block}
-.back{
- border:0;
- background:#e8f2ea;
- color:var(--green);
- padding:12px 15px;
- border-radius:9px;
- font-weight:bold;
- cursor:pointer;
- font-size:14px;
-}
+.back{border:0;background:#e8f2ea;color:var(--green);padding:12px 15px;border-radius:9px;font-weight:bold;cursor:pointer;font-size:14px}
 .detail-title{font-size:24px;color:var(--green);margin:18px 0 0}
 .sciname{color:var(--muted);font-style:italic;margin:2px 0 16px}
+.type-tag{display:inline-block;background:#eaf4ed;color:var(--green);padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:12px}
 .section{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}
 .section h3{font-size:16px;color:var(--green);margin:0 0 7px}
 .section p{margin:5px 0}
 .section ul{margin:5px 0;padding-left:21px}
 .section li{margin-bottom:5px}
-.green{
- background:#edf6ef;
- border:1px solid #d5e8d9;
- padding:13px;
- border-radius:10px;
-}
-.notice{
- background:#fff7df;
- border:1px solid #f0dfac;
- padding:13px;
- border-radius:10px;
- font-size:13px;
- margin-top:16px;
-}
+.green{background:#edf6ef;border:1px solid #d5e8d9;padding:13px;border-radius:10px}
+.notice{background:#fff7df;border:1px solid #f0dfac;padding:13px;border-radius:10px;font-size:13px;margin-top:16px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 a{color:var(--green2)}
 .hidden{display:none!important}
-@media(max-width:520px){
+@media(max-width:560px){
  h1{font-size:25px}
- .results{grid-template-columns:1fr}
- .pest{min-height:70px;padding:16px}
+ .categories,.results{grid-template-columns:1fr}
+ .category-card{min-height:115px}
  .panel{padding:14px}
  .detail-title{font-size:22px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="wrap">
   <div class="brand">PANDUAN LAPANGAN KEDELAI</div>
   <h1>SOYBEAN SMARTGUARD</h1>
-  <p>Kenali hama, pahami gejala serangan, dan tentukan pengendalian yang tepat.</p>
+  <p>Kenali penyakit dan hama, pahami gejala serangan, serta tentukan pengendalian yang tepat.</p>
   <div class="header-tag">Panduan pengamatan dan PHT tanaman kedelai</div>
  </div>
 </header>
 
 <main class="wrap">
-
  <div class="searchbox">
-  <label for="search">🔎 Cari nama hama kedelai</label>
-  <input id="search" type="search"
-   placeholder="Ketik nama hama atau nama ilmiah..."
-   autocomplete="off">
-  <p class="hint">Contoh: ulat grayak, kepik hijau, kutu kebul, atau nama ilmiah.</p>
+  <label for="search">🔎 Cari nama penyakit atau hama kedelai</label>
+  <input id="search" type="search" placeholder="Contoh: busuk benih, karat daun, ulat grayak..." autocomplete="off">
+  <p class="hint">Bisa mencari nama umum, nama ilmiah, atau nama lain. Hasil akan muncul langsung.</p>
  </div>
 
  <div id="home">
   <div class="heading-row">
-   <h2 id="resultTitle">Pilih jenis hama</h2>
+   <h2 id="resultTitle">Pilih kategori</h2>
    <span class="count" id="count"></span>
+  </div>
+  <div class="categories" id="categories">
+   <button class="category-card" onclick="openCategory('benih')">
+    <span class="category-icon">🌱</span>
+    <strong>Penyakit Benih</strong>
+    <small>Busuk benih, jamur terbawa benih, rebah kecambah, dan gangguan perkecambahan.</small>
+   </button>
+   <button class="category-card" onclick="openCategory('penyakit')">
+    <span class="category-icon">🍃</span>
+    <strong>Penyakit Tanaman Kedelai</strong>
+    <small>Penyakit akar, batang, daun, polong, dan biji.</small>
+   </button>
+   <button class="category-card" onclick="openCategory('hama')">
+    <span class="category-icon">🐛</span>
+    <strong>Hama Tanaman Kedelai</strong>
+    <small>Hama daun, batang, akar, bunga, dan polong.</small>
+   </button>
   </div>
   <div class="results" id="results"></div>
   <div class="empty hidden" id="empty">
-   <strong>Nama hama belum ditemukan.</strong>
-   <p>Periksa kembali penulisannya atau konsultasikan dengan pendamping lapangan untuk membantu identifikasi.</p>
+   <strong>Belum ditemukan.</strong>
+   <p>Coba kata kunci lain atau periksa kembali penulisannya.</p>
+  </div>
+  <div id="backCategory" class="hidden" style="margin-top:15px">
+   <button class="back" onclick="showCategories()">← Kembali ke kategori</button>
   </div>
  </div>
 
  <article class="panel" id="detail">
-  <button class="back" onclick="closeDetail()">← Kembali ke daftar hama</button>
+  <button class="back" onclick="closeDetail()">← Kembali ke daftar</button>
   <div id="detailContent"></div>
  </article>
 
  <div class="notice">
-  <strong>Perhatian:</strong> Informasi ini merupakan panduan awal. Pastikan identifikasi melalui pengamatan lapangan. Jangan menentukan penyemprotan hanya berdasarkan satu foto atau satu gejala.
+  <strong>Perhatian:</strong> Gejala yang mirip dapat disebabkan oleh organisme berbeda atau faktor lingkungan. Pastikan diagnosis sebelum melakukan pengendalian. Informasi pestisida merupakan referensi bahan aktif, bukan petunjuk dosis atau jaminan bahwa setiap produk terdaftar untuk kedelai.
  </div>
-
 </main>
 
-<footer>
- Soybean SmartGuard · Panduan pengamatan dan pengendalian hama kedelai
-</footer>
+<footer>Soybean SmartGuard · Panduan pengamatan dan pengendalian tanaman kedelai</footer>
 
 <script>
-
-const pests = [
-
+const entries = [
+/* ================= PENYAKIT BENIH ================= */
 {
-name:"Ulat Grayak",
-sci:"Spodoptera litura",
-aliases:["ulat tentara","ulat daun","grayak","armyworm"],
-part:"Daun, terutama daun muda dan daun tua.",
-stage:"Dapat menyerang fase vegetatif hingga generatif.",
-identify:[
-"Larva memiliki warna tubuh bervariasi, umumnya gelap dengan garis pada sisi tubuh.",
-"Larva muda sering ditemukan berkelompok.",
-"Larva lebih besar memakan daun dan dapat berpindah antartanaman."
-],
-symptoms:[
-"Daun berlubang tidak beraturan.",
-"Pada serangan berat, helaian daun dapat habis dan tersisa tulang daun."
-],
-loss:"Kehilangan luas daun mengurangi kemampuan fotosintesis. Serangan berat dapat menghambat pertumbuhan dan menurunkan hasil.",
-monitor:[
-"Periksa bagian bawah daun dan pucuk tanaman.",
-"Cari kelompok telur, larva kecil, serta kotoran larva.",
-"Catat jumlah tanaman terserang dan tingkat kerusakan daun."
-],
-ipm:[
-"Lakukan pengamatan rutin dan tandai lokasi serangan.",
-"Ambil kelompok telur dan larva jika jumlahnya masih sedikit.",
-"Jaga keberadaan musuh alami dan hindari penggunaan insektisida yang tidak diperlukan.",
-"Gunakan insektisida hanya jika hasil pengamatan memenuhi ambang pengendalian setempat."
-],
-chemical:"Jika pengendalian kimia diperlukan, pilih insektisida yang pada label resminya terdaftar untuk tanaman kedelai dan sasaran ulat grayak. Periksa bahan aktif, dosis, interval aplikasi, interval pra-panen, dan kelompok IRAC. Belum ada merek atau dosis yang ditampilkan sebelum verifikasi label."
+cat:"benih",name:"Busuk Benih",sci:"Seed rot / kompleks patogen tular tanah",
+aliases:["benih busuk","biji busuk","benih membusuk","seed rot"],
+part:"Benih sebelum berkecambah atau saat mulai berkecambah.",
+stage:"Sebelum tanam hingga fase perkecambahan.",
+identify:["Benih tampak lunak, berubah warna, atau membusuk di dalam tanah.","Benih tidak berkecambah meskipun kondisi air dan suhu relatif sesuai.","Pada kondisi lembap dapat terlihat pertumbuhan miselium atau lapisan jamur pada benih."],
+symptoms:["Benih gagal berkecambah atau mati sebelum muncul ke permukaan tanah.","Benih menjadi lunak, berbau, atau berubah warna.","Populasi tanaman tumbuh tidak seragam dan banyak lubang tanam kosong."],
+loss:"Mengurangi daya tumbuh, populasi tanaman, keseragaman pertanaman, dan potensi hasil. Serangan berat dapat menyebabkan kebutuhan tanam ulang.",
+monitor:["Ambil sampel benih dari beberapa titik sebelum tanam.","Periksa benih yang tidak tumbuh dengan menggali lubang tanam secara hati-hati.","Amati kelembapan tanah, drainase, kondisi benih, dan persentase lubang tanam kosong."],
+ipm:["Gunakan benih bermutu, bernas, bersih, dan memiliki daya kecambah baik.","Hindari benih yang pecah, keriput, berjamur, atau disimpan dalam kondisi lembap.","Gunakan lahan dengan drainase baik dan hindari genangan.","Jangan menanam terlalu dalam atau pada tanah yang terlalu basah.","Lakukan perlakuan benih menggunakan fungisida khusus perlakuan benih apabila penyebabnya sesuai."],
+chemical:"Contoh bahan aktif/kelompok fungisida yang digunakan pada perlakuan benih atau pengendalian patogen tertentu antara lain metalaksil, mefenoksam, fludioxonil, thiabendazole, thiram, captan, dan carboxin. Pilih berdasarkan dugaan patogen: oomycetes seperti Pythium berbeda responsnya dengan jamur sejati. Tidak semua bahan aktif cocok untuk semua penyebab busuk benih. Ikuti label produk untuk tanaman kedelai, metode perlakuan benih, dosis, dan alat pelindung diri."
 },
-
 {
-name:"Kepik Pengisap Polong",
-sci:"Riptortus linearis",
-aliases:["kepik polong","kepik cokelat","kepik pengisap"],
-part:"Polong dan biji kedelai.",
-stage:"Terutama fase pembentukan polong hingga pengisian biji.",
-identify:[
-"Serangga dewasa berbentuk memanjang dengan warna cokelat.",
-"Memiliki alat mulut penusuk-pengisap.",
-"Nimfa dan dewasa dapat ditemukan pada tanaman."
-],
-symptoms:[
-"Polong dapat menunjukkan bekas tusukan.",
-"Biji menjadi keriput, berubah bentuk, atau tidak berkembang sempurna.",
-"Biji dapat mengalami penurunan mutu."
-],
+cat:"benih",name:"Jamur Terbawa Benih",sci:"Seed-borne fungi",
+aliases:["jamur benih","cendawan benih","benih berjamur","seed borne fungi","kontaminasi jamur benih"],
+part:"Permukaan benih maupun bagian dalam jaringan biji.",
+stage:"Penyimpanan benih, perkecambahan, hingga pertumbuhan awal tanaman.",
+identify:["Benih dapat tampak berjamur, berubah warna, atau memiliki bercak.","Sebagian infeksi tidak terlihat dari luar dan baru diketahui melalui pengujian benih.","Jamur dapat berkembang saat benih disimpan dalam kondisi lembap dan sirkulasi udara buruk."],
+symptoms:["Benih mengalami penurunan daya kecambah dan vigor.","Kecambah dapat tumbuh lemah, abnormal, atau mati.","Sebagian patogen dapat terbawa ke tanaman dan menimbulkan penyakit setelah tumbuh."],
+loss:"Menurunkan mutu benih, daya tumbuh, keseragaman pertanaman, dan berpotensi menjadi sumber inokulum penyakit.",
+monitor:["Periksa warna, aroma, kebersihan, dan kondisi fisik benih.","Ambil sampel dari beberapa bagian karung atau tempat penyimpanan.","Jika diperlukan, lakukan uji kesehatan benih di laboratorium untuk mengetahui jenis patogen."],
+ipm:["Gunakan benih sehat dan sumber benih terpercaya.","Keringkan benih hingga kadar air aman untuk penyimpanan sesuai standar benih.","Simpan di tempat bersih, kering, sejuk, dan memiliki sirkulasi udara baik.","Pisahkan benih yang menunjukkan gejala jamur.","Bersihkan wadah dan ruang penyimpanan sebelum digunakan kembali."],
+chemical:"Bahan aktif yang dikenal dalam perlakuan benih terhadap kelompok jamur tertentu antara lain fludioxonil, thiabendazole, thiram, captan, carboxin, dan beberapa fungisida kombinasi. Pemilihan harus menyesuaikan patogen sasaran. Perlakuan fungisida tidak otomatis menghilangkan infeksi yang sudah berada jauh di dalam biji."
+},
+{
+cat:"benih",name:"Rebah Kecambah",sci:"Damping-off complex",
+aliases:["damping off","kecambah rebah","bibit rebah","lodoh","busuk pangkal kecambah"],
+part:"Akar, hipokotil, dan pangkal batang kecambah.",
+stage:"Fase perkecambahan sampai bibit muda.",
+identify:["Pangkal batang kecambah tampak berair, menyempit, atau membusuk.","Akar muda berwarna cokelat dan rusak.","Kecambah dapat rebah pada permukaan tanah."],
+symptoms:["Kecambah tidak mampu berdiri dan akhirnya mati.","Tanaman muda tampak layu meskipun media cukup basah.","Serangan sering membentuk petak-petak tanaman kosong."],
+loss:"Mengurangi populasi tanaman dan menyebabkan pertumbuhan tidak seragam. Serangan berat dapat memerlukan penyulaman atau tanam ulang.",
+monitor:["Periksa kecambah yang rebah dan tanaman di sekitar titik serangan.","Cabut tanaman sakit untuk memeriksa akar serta pangkal batang.","Perhatikan kondisi drainase dan kelembapan tanah."],
+ipm:["Gunakan benih sehat dan perlakuan benih yang sesuai.","Gunakan media atau tanah dengan drainase baik.","Hindari penyiraman berlebihan dan genangan.","Atur jarak tanam serta kedalaman tanam secara tepat.","Hindari penanaman pada tanah terlalu dingin atau terlalu basah."],
+chemical:"Patogen yang terlibat dapat berupa Pythium, Phytophthora, Rhizoctonia, dan Fusarium. Contoh bahan aktif yang relevan pada kelompok sasaran tertentu antara lain metalaksil/mefenoksam untuk oomycetes, serta fludioxonil, thiabendazole, thiram, atau carboxin untuk kelompok jamur tertentu. Jangan menganggap satu fungisida efektif terhadap seluruh penyebab rebah kecambah."
+},
+{
+cat:"benih",name:"Bercak Ungu pada Benih",sci:"Cercospora kikuchii",
+aliases:["purple seed stain","biji ungu","bercak ungu biji","jamur cercospora"],
+part:"Kulit biji dan jaringan tanaman.",
+stage:"Infeksi dapat terjadi di lapangan dan terbawa pada benih.",
+identify:["Biji memiliki bercak atau warna ungu hingga merah muda keunguan.","Warna dapat muncul sebagian atau meluas pada kulit biji.","Gejala pada daun dapat berupa bercak kemerahan atau keunguan."],
+symptoms:["Warna biji berubah dan mutu visual menurun.","Benih terinfeksi dapat mengalami penurunan vigor pada kondisi tertentu.","Pada tanaman dapat muncul bercak daun dan infeksi jaringan lain."],
+loss:"Menurunkan mutu fisik dan nilai benih. Tingkat pengaruh terhadap daya kecambah bergantung pada tingkat infeksi dan kondisi benih.",
+monitor:["Sortir dan amati warna kulit biji setelah panen.","Periksa tanaman di lapangan terhadap bercak daun.","Gunakan uji kesehatan benih bila diperlukan untuk memastikan patogen."],
+ipm:["Gunakan benih sehat dan lakukan sortasi.","Hindari menyimpan benih dengan kadar air tinggi.","Kelola sisa tanaman terinfeksi dan lakukan rotasi tanaman.","Gunakan varietas yang lebih toleran apabila tersedia."],
+chemical:"Contoh fungisida yang digunakan terhadap penyakit jamur daun/biji tertentu mencakup azoxystrobin, pyraclostrobin, difenoconazole, propiconazole, dan mancozeb. Efektivitas bergantung pada waktu aplikasi dan patogen. Perlakuan benih tidak selalu menghilangkan infeksi internal."
+},
+/* ================= PENYAKIT TANAMAN ================= */
+{
+cat:"penyakit",name:"Karat Daun Kedelai",sci:"Phakopsora pachyrhizi",
+aliases:["karat kedelai","soybean rust","karat daun"],
+part:"Daun, terutama permukaan bawah daun.",
+stage:"Dapat menyerang sejak vegetatif hingga generatif.",
+identify:["Bercak kecil berwarna cokelat kemerahan pada daun.","Di bawah daun dapat terbentuk pustula kecil berisi spora.","Pada serangan berat daun menguning dan gugur lebih cepat."],
+symptoms:["Bercak semakin banyak dan menyebar pada helaian daun.","Daun menguning, mengering, dan gugur sebelum waktunya.","Kanopi tanaman menjadi lebih terbuka."],
+loss:"Mengurangi luas daun aktif dan pengisian polong. Serangan berat pada fase kritis dapat menurunkan hasil.",
+monitor:["Periksa bagian bawah daun, terutama daun tengah dan bawah.","Amati bercak kecil yang berkembang menjadi pustula.","Pantau peningkatan gejala saat kelembapan tinggi."],
+ipm:["Gunakan varietas toleran jika tersedia.","Lakukan pemantauan rutin sejak pertumbuhan vegetatif.","Atur jarak tanam agar sirkulasi udara baik.","Kelola sisa tanaman dan tanaman inang sukarela.","Pertimbangkan pengendalian saat penyakit mulai berkembang dan kondisi mendukung."],
+chemical:"Contoh kelompok/bahan aktif fungisida yang digunakan terhadap karat pada berbagai sistem budidaya antara lain triazole seperti tebuconazole, propiconazole, difenoconazole; strobilurin seperti azoxystrobin dan pyraclostrobin; serta kombinasi triazole-strobilurin. Rotasikan kelompok FRAC dan ikuti label produk."
+},
+{
+cat:"penyakit",name:"Hawar Daun Bakteri",sci:"Pseudomonas syringae pv. glycinea",
+aliases:["bacterial blight","hawar bakteri kedelai"],
+part:"Daun, batang, dan jaringan muda.",
+stage:"Dapat muncul sejak fase vegetatif.",
+identify:["Bercak kecil tampak basah atau seperti tersiram air.","Bercak dapat berubah menjadi cokelat dengan bagian tengah mengering.","Pada kondisi tertentu bercak dibatasi tulang daun."],
+symptoms:["Bercak menyatu dan menyebabkan jaringan daun mati.","Daun dapat tampak robek atau berlubang setelah jaringan nekrotik terlepas.","Gejala lebih mudah berkembang saat cuaca sejuk dan lembap."],
+loss:"Mengurangi luas daun sehat dan dapat mengganggu pertumbuhan jika serangan berat.",
+monitor:["Amati bercak pada daun muda dan tua.","Periksa penyebaran gejala setelah hujan atau kondisi lembap.","Bandingkan dengan gejala bercak jamur atau kerusakan mekanis."],
+ipm:["Gunakan benih sehat.","Hindari bekerja di lahan ketika tanaman basah.","Lakukan rotasi tanaman dan kelola sisa tanaman.","Gunakan varietas yang lebih toleran jika tersedia."],
+chemical:"Penyakit bakteri tidak dikendalikan dengan fungisida biasa. Produk berbahan tembaga seperti copper hydroxide atau copper oxychloride digunakan pada beberapa sistem untuk menekan penyakit bakteri, tetapi efektivitasnya terbatas dan harus mengikuti label. Hindari penggunaan antibiotik pertanian tanpa dasar dan izin yang sesuai."
+},
+{
+cat:"penyakit",name:"Embun Bulu",sci:"Peronospora manshurica",
+aliases:["downy mildew","embun bulu kedelai"],
+part:"Daun dan biji.",
+stage:"Dapat muncul pada fase vegetatif hingga generatif.",
+identify:["Bercak hijau pucat hingga kekuningan pada permukaan atas daun.","Bagian bawah bercak dapat terlihat lapisan seperti bulu berwarna keabu-abuan.","Biji dapat memiliki lapisan atau bercak putih kusam."],
+symptoms:["Bercak daun berkembang dan dapat menyatu.","Daun menguning dan pertumbuhan terganggu pada serangan berat.","Biji dapat mengalami perubahan penampilan."],
+loss:"Dapat menurunkan mutu benih dan mengurangi luas daun aktif jika serangan berat.",
+monitor:["Periksa permukaan atas dan bawah daun.","Amati gejala setelah periode lembap.","Periksa biji setelah panen jika dicurigai infeksi terbawa benih."],
+ipm:["Gunakan benih sehat dan varietas toleran.","Lakukan rotasi tanaman.","Kelola sisa tanaman terinfeksi.","Hindari kondisi pertanaman terlalu rapat dan lembap."],
+chemical:"Peronospora termasuk oomycetes. Bahan aktif yang digunakan terhadap oomycetes pada berbagai tanaman antara lain metalaxyl/mefenoxam, dimethomorph, mandipropamid, dan cyazofamid. Tidak semua bahan aktif tersebut otomatis terdaftar atau sesuai untuk kedelai; periksa label dan sasaran."
+},
+{
+cat:"penyakit",name:"Antraknosa",sci:"Colletotrichum truncatum",
+aliases:["anthracnose","busuk polong antraknosa","colletotrichum"],
+part:"Batang, tangkai daun, daun, polong, dan biji.",
+stage:"Dapat menyerang sepanjang pertumbuhan, sering terlihat jelas saat generatif.",
+identify:["Pada batang atau polong terdapat bercak cokelat tua hingga hitam.","Pada jaringan mati dapat terbentuk titik-titik kecil tempat spora diproduksi.","Polong dapat menunjukkan bercak cekung dan menghitam."],
+symptoms:["Batang dan tangkai daun mengalami nekrosis.","Polong menghitam atau mengering.","Biji dapat keriput atau terinfeksi."],
+loss:"Dapat menyebabkan kematian jaringan, kerusakan polong, penurunan hasil, dan penurunan mutu benih.",
+monitor:["Periksa batang, cabang, dan polong.","Amati bercak hitam terutama pada kondisi lembap.","Periksa benih hasil panen dari tanaman bergejala."],
+ipm:["Gunakan benih sehat.","Lakukan rotasi dengan tanaman bukan inang.","Kelola sisa tanaman terinfeksi.","Gunakan varietas toleran jika tersedia.","Hindari kelembapan kanopi berlebihan."],
+chemical:"Contoh bahan aktif fungisida yang digunakan terhadap penyakit antraknosa pada berbagai tanaman antara lain azoxystrobin, pyraclostrobin, difenoconazole, tebuconazole, propiconazole, dan mancozeb. Efektivitas bergantung pada waktu aplikasi dan sensitivitas patogen. Periksa label untuk kedelai."
+},
+{
+cat:"penyakit",name:"Bercak Daun Cercospora",sci:"Cercospora sojina",
+aliases:["frogeye leaf spot","bercak mata katak","cercospora daun"],
+part:"Daun, kadang batang dan polong.",
+stage:"Umumnya terlihat pada fase vegetatif lanjut hingga generatif.",
+identify:["Bercak bulat atau tidak beraturan dengan pusat berwarna abu-abu muda.","Tepi bercak berwarna cokelat kemerahan atau lebih gelap.","Bercak dapat menyerupai mata katak."],
+symptoms:["Bercak bertambah banyak dan dapat menyatu.","Daun menguning dan gugur jika serangan berat.","Bercak dapat muncul pada bagian tanaman lain."],
+loss:"Mengurangi luas daun aktif dan berpotensi menurunkan pengisian biji.",
+monitor:["Amati daun bagian atas dan tengah.","Catat perkembangan jumlah bercak pada tanaman contoh.","Pantau saat cuaca hangat dan lembap."],
+ipm:["Gunakan varietas toleran jika tersedia.","Gunakan benih sehat.","Lakukan rotasi tanaman dan pengelolaan residu.","Hindari pertanaman terlalu rapat."],
+chemical:"Contoh bahan aktif fungisida yang digunakan terhadap bercak daun jamur pada berbagai tanaman antara lain azoxystrobin, pyraclostrobin, difenoconazole, tebuconazole, dan mancozeb. Rotasi kelompok FRAC dan gunakan sesuai label kedelai."
+},
+{
+cat:"penyakit",name:"Bercak Daun Target",sci:"Corynespora cassiicola",
+aliases:["target spot","bercak target","corynespora"],
+part:"Daun, batang, dan polong.",
+stage:"Dapat berkembang pada fase vegetatif hingga generatif.",
+identify:["Bercak cokelat dengan pola lingkaran konsentris seperti sasaran.","Bercak dapat membesar dan menyatu.","Sering berkembang pada kondisi lembap."],
+symptoms:["Daun menunjukkan bercak melingkar berwarna cokelat.","Jaringan daun mengering dan dapat gugur.","Serangan berat menyebabkan defoliasi."],
+loss:"Kehilangan daun dapat mengurangi fotosintesis dan pengisian biji.",
+monitor:["Periksa bercak pada daun bagian bawah dan tengah.","Amati pola lingkaran pada bercak.","Catat peningkatan gejala pada kondisi lembap."],
+ipm:["Gunakan benih sehat dan varietas toleran bila tersedia.","Lakukan rotasi dan pengelolaan sisa tanaman.","Atur jarak tanam dan sirkulasi udara.","Pantau perkembangan penyakit."],
+chemical:"Contoh bahan aktif fungisida yang digunakan terhadap penyakit bercak daun tertentu antara lain azoxystrobin, pyraclostrobin, difenoconazole, tebuconazole, dan chlorothalonil pada penggunaan yang diizinkan. Periksa label kedelai dan rotasi kelompok FRAC."
+},
+{
+cat:"penyakit",name:"Layu Fusarium",sci:"Fusarium oxysporum species complex",
+aliases:["fusarium wilt","layu fusarium","busuk akar fusarium"],
+part:"Akar dan jaringan pembuluh batang.",
+stage:"Bibit hingga tanaman dewasa.",
+identify:["Tanaman layu bertahap dan pertumbuhan terhambat.","Akar atau pangkal batang dapat berubah warna menjadi cokelat.","Pada beberapa kasus jaringan pembuluh di dalam batang berubah warna."],
+symptoms:["Daun menguning, layu, dan dapat mengering.","Tanaman kerdil atau mati.","Gejala dapat muncul tidak merata pada petak lahan."],
+loss:"Mengganggu penyerapan air dan hara, menyebabkan tanaman mati, serta mengurangi populasi dan hasil.",
+monitor:["Cabut tanaman yang layu untuk memeriksa akar dan pangkal batang.","Belah batang untuk melihat perubahan warna jaringan pembuluh.","Periksa pola sebaran penyakit di lahan."],
+ipm:["Gunakan benih sehat dan varietas toleran.","Lakukan rotasi dengan tanaman bukan inang.","Perbaiki drainase dan kondisi tanah.","Hindari memindahkan tanah terkontaminasi ke lahan sehat.","Bersihkan alat pertanian setelah digunakan pada petak terinfeksi."],
+chemical:"Fungisida berbahan aktif seperti thiabendazole, carbendazim, atau fludioxonil digunakan terhadap beberapa jamur tertentu pada konteks berbeda, tetapi pengendalian Fusarium di dalam tanah sering terbatas. Perlakuan benih dan pengelolaan tanah lebih penting. Jangan mengandalkan penyemprotan daun untuk menyembuhkan layu yang sudah berkembang."
+},
+{
+cat:"penyakit",name:"Busuk Batang / Busuk Sklerotium",sci:"Sclerotium rolfsii",
+aliases:["southern blight","busuk pangkal batang","sclerotium"],
+part:"Pangkal batang dan akar.",
+stage:"Dapat terjadi sejak vegetatif hingga generatif.",
+identify:["Pangkal batang mengalami busuk berwarna cokelat.","Terlihat miselium putih seperti kapas pada pangkal batang atau permukaan tanah.","Dapat ditemukan butiran kecil bulat seperti biji sawi berwarna putih lalu cokelat."],
+symptoms:["Tanaman layu mendadak dan kemudian mati.","Pangkal batang membusuk dan tanaman mudah rebah.","Gejala dapat berkembang pada kondisi tanah hangat dan lembap."],
+loss:"Menyebabkan kematian tanaman dan penurunan populasi, terutama pada titik serangan yang berkembang.",
+monitor:["Periksa pangkal batang tanaman layu.","Amati adanya miselium putih dan sklerotia.","Tandai titik serangan untuk mencegah penyebaran tanah terinfeksi."],
+ipm:["Perbaiki drainase dan hindari kelembapan berlebihan.","Lakukan rotasi dengan tanaman bukan inang yang sesuai.","Kelola sisa tanaman sakit.","Bersihkan alat yang membawa tanah dari area terinfeksi.","Gunakan bahan organik matang dan pengelolaan tanah yang baik."],
+chemical:"Beberapa bahan aktif fungisida yang digunakan terhadap penyakit jamur tanah pada berbagai tanaman antara lain flutolanil, tebuconazole, azoxystrobin, dan validamycin. Kecocokan terhadap Sclerotium dan izin penggunaan pada kedelai harus diperiksa pada label. Penyemprotan daun saja biasanya tidak memadai untuk patogen pangkal batang."
+},
+{
+cat:"penyakit",name:"Busuk Arang",sci:"Macrophomina phaseolina",
+aliases:["charcoal rot","busuk akar arang","macrophomina"],
+part:"Akar, pangkal batang, dan batang.",
+stage:"Sering berkembang pada fase generatif atau saat tanaman mengalami cekaman.",
+identify:["Jaringan pangkal batang dan akar berubah menjadi cokelat kehitaman.","Pada jaringan dapat terlihat titik-titik hitam kecil seperti serbuk arang.","Tanaman sering mengalami layu pada kondisi panas dan kekeringan."],
+symptoms:["Daun menguning dan tanaman layu.","Jaringan pangkal batang mengering dan rapuh.","Tanaman dapat mati sebelum panen."],
+loss:"Mengganggu pengangkutan air dan hara, menyebabkan tanaman mati dan mengurangi pengisian polong.",
+monitor:["Periksa tanaman layu terutama pada area kering atau berpasir.","Belah pangkal batang dan amati jaringan kehitaman.","Catat hubungan gejala dengan kondisi kekeringan."],
+ipm:["Hindari cekaman kekeringan melalui pengelolaan air yang tepat.","Gunakan varietas toleran jika tersedia.","Lakukan rotasi dan kelola sisa tanaman.","Jaga kesehatan tanah dan pertumbuhan akar."],
+chemical:"Pengendalian kimia terhadap Macrophomina di dalam tanah sering tidak konsisten. Beberapa fungisida seperti azoxystrobin atau fludioxonil digunakan terhadap patogen tertentu pada berbagai sistem, tetapi tidak menjamin penyembuhan tanaman yang telah terinfeksi. Prioritaskan benih sehat, varietas toleran, dan pengelolaan air."
+},
+{
+cat:"penyakit",name:"Pustul Bakteri",sci:"Xanthomonas citri pv. glycines",
+aliases:["bacterial pustule","pustul daun kedelai"],
+part:"Daun, terutama helaian daun.",
+stage:"Dapat menyerang selama pertumbuhan vegetatif.",
+identify:["Bercak kecil berwarna hijau pucat atau kekuningan.","Bagian tengah bercak dapat membentuk pustula kecil menonjol.","Gejala sering terlihat pada kedua permukaan daun."],
+symptoms:["Bercak berkembang dan dapat menyatu.","Daun dapat mengalami robekan pada jaringan yang mati.","Serangan berat mengurangi luas daun sehat."],
+loss:"Mengurangi luas daun aktif dan dapat menghambat pertumbuhan jika serangan berat.",
+monitor:["Periksa bercak kecil dan pustula pada kedua sisi daun.","Amati perkembangan gejala setelah hujan.","Bedakan dari bercak jamur dan kerusakan serangga."],
+ipm:["Gunakan benih sehat dan varietas toleran.","Lakukan rotasi tanaman.","Kelola sisa tanaman terinfeksi.","Hindari bekerja pada tanaman saat basah."],
+chemical:"Karena disebabkan bakteri, fungisida jamur biasa tidak tepat. Senyawa tembaga seperti copper hydroxide atau copper oxychloride digunakan untuk menekan beberapa penyakit bakteri pada tanaman, dengan hasil yang bervariasi. Gunakan hanya bila label mengizinkan untuk kedelai dan penyakit sasaran."
+},
+{
+cat:"penyakit",name:"Virus Mosaik Kedelai",sci:"Soybean mosaic virus (SMV)",
+aliases:["mosaic virus","mosaik daun","virus mosaik"],
+part:"Daun dan seluruh bagian tanaman yang tumbuh.",
+stage:"Dapat menginfeksi sejak tanaman muda.",
+identify:["Daun menunjukkan pola belang hijau muda dan hijau tua seperti mosaik.","Daun dapat mengeriting atau bentuknya tidak normal.","Tanaman dapat tumbuh kerdil."],
+symptoms:["Pertumbuhan tanaman tidak seragam.","Daun muda menunjukkan perubahan warna dan bentuk.","Polong dan biji dapat berkembang tidak normal pada infeksi tertentu."],
+loss:"Dapat menurunkan pertumbuhan, jumlah polong, ukuran biji, dan hasil. Dampak bergantung pada waktu infeksi dan varietas.",
+monitor:["Amati tanaman muda yang menunjukkan pola mosaik.","Periksa keberadaan kutu daun sebagai salah satu vektor.","Catat sebaran tanaman bergejala."],
+ipm:["Gunakan benih sehat dan varietas tahan bila tersedia.","Cabut tanaman terinfeksi berat jika sesuai dengan strategi pengelolaan setempat.","Kendalikan gulma inang.","Kelola kutu daun berdasarkan pemantauan, bukan penyemprotan rutin."],
+chemical:"Tidak ada fungisida atau insektisida yang dapat menyembuhkan tanaman yang sudah terinfeksi virus. Pengendalian diarahkan pada benih sehat, varietas tahan, sumber inokulum, gulma inang, dan pengelolaan serangga vektor."
+},
+/* ================= HAMA ================= */
+{
+cat:"hama",name:"Ulat Grayak",sci:"Spodoptera litura",aliases:["ulat tentara","ulat daun","grayak","armyworm"],
+part:"Daun, terutama daun muda dan tua.",stage:"Vegetatif hingga generatif.",
+identify:["Larva memiliki warna tubuh bervariasi, umumnya gelap dengan garis pada sisi tubuh.","Larva muda sering ditemukan berkelompok.","Larva besar memakan daun dan dapat berpindah antartanaman."],
+symptoms:["Daun berlubang tidak beraturan.","Pada serangan berat, helaian daun dapat habis dan tersisa tulang daun."],
+loss:"Kehilangan luas daun mengurangi fotosintesis. Serangan berat dapat menghambat pertumbuhan dan menurunkan hasil.",
+monitor:["Periksa bagian bawah daun dan pucuk tanaman.","Cari kelompok telur, larva kecil, serta kotoran larva.","Catat jumlah tanaman terserang dan tingkat kerusakan daun."],
+ipm:["Lakukan pengamatan rutin dan tandai lokasi serangan.","Ambil kelompok telur dan larva jika jumlahnya masih sedikit.","Jaga keberadaan musuh alami dan hindari insektisida yang tidak diperlukan.","Gunakan pengendalian berdasarkan ambang setempat."],
+chemical:"Contoh bahan aktif insektisida yang digunakan terhadap ulat grayak pada berbagai tanaman antara lain chlorantraniliprole, emamectin benzoate, spinetoram, indoxacarb, lufenuron, methoxyfenozide, dan Bacillus thuringiensis. Efektivitas berbeda menurut stadia larva dan resistensi. Periksa label kedelai dan sasaran."
+},
+{
+cat:"hama",name:"Kepik Pengisap Polong",sci:"Riptortus linearis",aliases:["kepik polong","kepik cokelat","kepik pengisap"],
+part:"Polong dan biji kedelai.",stage:"Pembentukan polong hingga pengisian biji.",
+identify:["Serangga dewasa berbentuk memanjang dengan warna cokelat.","Memiliki alat mulut penusuk-pengisap.","Nimfa dan dewasa dapat ditemukan pada tanaman."],
+symptoms:["Polong menunjukkan bekas tusukan.","Biji menjadi keriput, berubah bentuk, atau tidak berkembang sempurna.","Biji dapat mengalami penurunan mutu."],
 loss:"Pengisapan cairan biji dapat mengurangi bobot, kualitas, dan daya tumbuh benih.",
-monitor:[
-"Periksa polong dan bagian tanaman pada pagi atau sore hari.",
-"Amati jumlah nimfa dan serangga dewasa pada sejumlah tanaman contoh.",
-"Catat populasi per satuan pengamatan."
-],
-ipm:[
-"Lakukan pengamatan sejak awal pembentukan polong.",
-"Pertahankan musuh alami di pertanaman.",
-"Kendalikan gulma inang di sekitar lahan secara tepat.",
-"Tentukan tindakan berdasarkan populasi dan ambang pengendalian setempat."
-],
-chemical:"Gunakan hanya insektisida yang label resminya secara jelas mencantumkan kedelai dan kepik pengisap polong atau sasaran yang sesuai. Nama produk dan dosis perlu diverifikasi sebelum direkomendasikan."
+monitor:["Periksa polong dan bagian tanaman pada pagi atau sore hari.","Amati jumlah nimfa dan serangga dewasa pada tanaman contoh.","Catat populasi per satuan pengamatan."],
+ipm:["Lakukan pengamatan sejak awal pembentukan polong.","Pertahankan musuh alami di pertanaman.","Kelola gulma inang di sekitar lahan.","Tentukan tindakan berdasarkan populasi dan ambang setempat."],
+chemical:"Contoh bahan aktif insektisida yang digunakan terhadap kepik pengisap pada berbagai tanaman antara lain lambda-cyhalothrin, alpha-cypermethrin, deltamethrin, bifenthrin, imidacloprid, dan acetamiprid. Pastikan produk sesuai untuk kedelai dan sasaran kepik polong pada label."
 },
-
 {
-name:"Kepik Hijau",
-sci:"Nezara viridula",
-aliases:["kepik hijau polong","green stink bug"],
-part:"Polong dan biji.",
-stage:"Pembentukan polong sampai pengisian biji.",
-identify:[
-"Serangga dewasa umumnya berwarna hijau dan berbentuk seperti perisai.",
-"Memiliki alat mulut penusuk-pengisap.",
-"Telur biasanya diletakkan berkelompok."
-],
-symptoms:[
-"Terdapat bekas tusukan pada polong atau biji.",
-"Biji dapat keriput, berubah warna, atau tidak terisi sempurna."
-],
+cat:"hama",name:"Kepik Hijau",sci:"Nezara viridula",aliases:["kepik hijau polong","green stink bug"],
+part:"Polong dan biji.",stage:"Pembentukan polong sampai pengisian biji.",
+identify:["Serangga dewasa umumnya berwarna hijau dan berbentuk seperti perisai.","Memiliki alat mulut penusuk-pengisap.","Telur biasanya diletakkan berkelompok."],
+symptoms:["Terdapat bekas tusukan pada polong atau biji.","Biji dapat keriput, berubah warna, atau tidak terisi sempurna."],
 loss:"Serangan dapat menurunkan bobot biji, mutu hasil, dan kualitas benih.",
-monitor:[
-"Periksa bagian polong dan permukaan tanaman.",
-"Amati kelompok telur, nimfa, dan serangga dewasa.",
-"Catat populasi pada tanaman contoh."
-],
-ipm:[
-"Lakukan pemantauan teratur selama pembentukan polong.",
-"Pertahankan predator dan parasitoid alami.",
-"Hindari penyemprotan rutin tanpa hasil pengamatan.",
-"Gunakan tindakan kimia hanya jika ambang pengendalian terpenuhi."
-],
-chemical:"Pilih produk yang terdaftar untuk kedelai dan sasaran kepik hijau berdasarkan label resmi terbaru. Merek dan dosis belum dicantumkan sebelum verifikasi."
+monitor:["Periksa bagian polong dan permukaan tanaman.","Amati kelompok telur, nimfa, dan serangga dewasa.","Catat populasi pada tanaman contoh."],
+ipm:["Lakukan pemantauan teratur selama pembentukan polong.","Pertahankan predator dan parasitoid alami.","Hindari penyemprotan rutin tanpa hasil pengamatan.","Gunakan tindakan kimia jika diperlukan berdasarkan ambang."],
+chemical:"Contoh bahan aktif insektisida terhadap kepik pada berbagai tanaman antara lain lambda-cyhalothrin, deltamethrin, alpha-cypermethrin, bifenthrin, dan acetamiprid. Pemilihan harus sesuai label kedelai dan sasaran."
 },
-
 {
-name:"Penggerek Polong",
-sci:"Etiella zinckenella",
-aliases:["ulat penggerek polong","penggerek biji"],
-part:"Polong dan biji kedelai.",
-stage:"Fase pembentukan dan pengisian polong.",
-identify:[
-"Larva hidup dan makan di dalam polong.",
-"Larva dapat memiliki warna kehijauan hingga kemerahan.",
-"Terdapat lubang masuk dan kotoran pada polong."
-],
-symptoms:[
-"Polong berlubang atau menunjukkan bekas gerekan.",
-"Biji di dalam polong rusak atau habis dimakan.",
-"Kotoran larva dapat terlihat di sekitar lubang gerekan."
-],
+cat:"hama",name:"Penggerek Polong",sci:"Etiella zinckenella",aliases:["ulat penggerek polong","penggerek biji"],
+part:"Polong dan biji kedelai.",stage:"Pembentukan dan pengisian polong.",
+identify:["Larva hidup dan makan di dalam polong.","Larva dapat berwarna kehijauan hingga kemerahan.","Terdapat lubang masuk dan kotoran pada polong."],
+symptoms:["Polong berlubang atau menunjukkan bekas gerekan.","Biji di dalam polong rusak atau habis dimakan.","Kotoran larva dapat terlihat di sekitar lubang gerekan."],
 loss:"Kerusakan langsung pada polong dan biji dapat menurunkan hasil serta mutu benih.",
-monitor:[
-"Periksa polong muda dan polong yang menunjukkan lubang.",
-"Belah beberapa polong contoh untuk memastikan keberadaan larva.",
-"Catat persentase polong terserang."
-],
-ipm:[
-"Lakukan pengamatan sejak pembentukan polong.",
-"Petik dan musnahkan polong terserang sesuai cara yang aman.",
-"Jaga kebersihan lahan dan pengelolaan sisa tanaman.",
-"Utamakan pemantauan fase awal sebelum larva masuk ke dalam polong."
-],
-chemical:"Pengendalian kimia perlu mempertimbangkan waktu aplikasi karena larva yang sudah berada di dalam polong lebih sulit dijangkau. Gunakan hanya produk berlabel resmi untuk kedelai dan sasaran yang sesuai."
+monitor:["Periksa polong muda dan polong berlubang.","Belah beberapa polong contoh untuk memastikan larva.","Catat persentase polong terserang."],
+ipm:["Lakukan pengamatan sejak pembentukan polong.","Petik dan musnahkan polong terserang jika serangan terbatas.","Kelola sisa tanaman.","Utamakan pemantauan sebelum larva masuk ke dalam polong."],
+chemical:"Contoh bahan aktif insektisida untuk larva Lepidoptera pada berbagai tanaman antara lain chlorantraniliprole, emamectin benzoate, indoxacarb, spinetoram, dan Bacillus thuringiensis. Waktu aplikasi penting karena larva di dalam polong lebih sulit dijangkau. Periksa label kedelai dan sasaran."
 },
-
 {
-name:"Ulat Penggulung Daun",
-sci:"Lamprosema indicata",
-aliases:["penggulung daun","ulat lipat daun"],
-part:"Daun.",
-stage:"Umumnya fase vegetatif, tetapi dapat ditemukan pada fase berikutnya.",
-identify:[
-"Larva hidup di dalam daun yang digulung atau dilipat.",
-"Daun direkatkan dengan benang sutera.",
-"Larva memakan jaringan daun dari dalam gulungan."
-],
-symptoms:[
-"Daun menggulung atau terlipat.",
-"Terdapat bekas gigitan dan jaringan daun yang rusak di dalam gulungan."
-],
+cat:"hama",name:"Ulat Penggulung Daun",sci:"Lamprosema indicata",aliases:["penggulung daun","ulat lipat daun"],
+part:"Daun.",stage:"Umumnya vegetatif, tetapi dapat ditemukan pada fase berikutnya.",
+identify:["Larva hidup di dalam daun yang digulung atau dilipat.","Daun direkatkan dengan benang sutera.","Larva memakan jaringan daun dari dalam gulungan."],
+symptoms:["Daun menggulung atau terlipat.","Terdapat bekas gigitan dan jaringan daun rusak di dalam gulungan."],
 loss:"Kerusakan daun mengurangi luas daun aktif dan dapat mengganggu pertumbuhan jika serangan berat.",
-monitor:[
-"Buka beberapa daun yang menggulung untuk memeriksa larva.",
-"Hitung tanaman atau daun terserang pada tanaman contoh."
-],
-ipm:[
-"Periksa daun secara rutin.",
-"Buka dan musnahkan gulungan daun yang berisi larva jika serangan terbatas.",
-"Pertahankan musuh alami.",
-"Gunakan insektisida hanya jika diperlukan berdasarkan hasil pengamatan."
-],
-chemical:"Gunakan insektisida yang terdaftar untuk kedelai dan sasaran ulat yang sesuai pada label. Pastikan sasaran tercantum, bukan hanya mengandalkan kesamaan nama bahan aktif."
+monitor:["Buka beberapa daun yang menggulung untuk memeriksa larva.","Hitung tanaman atau daun terserang pada tanaman contoh."],
+ipm:["Periksa daun secara rutin.","Buka dan musnahkan gulungan daun berisi larva jika serangan terbatas.","Pertahankan musuh alami.","Gunakan insektisida hanya jika diperlukan."],
+chemical:"Contoh bahan aktif untuk ulat pemakan daun pada berbagai tanaman antara lain emamectin benzoate, chlorantraniliprole, indoxacarb, spinosad, spinetoram, dan Bacillus thuringiensis. Pastikan sasaran dan tanaman tercantum pada label."
 },
-
 {
-name:"Kutu Kebul",
-sci:"Bemisia tabaci",
-aliases:["whitefly","kutu putih","kutu kebul kedelai"],
-part:"Bagian bawah daun, terutama daun muda.",
-stage:"Dapat ditemukan sejak fase vegetatif hingga generatif.",
-identify:[
-"Serangga dewasa kecil berwarna putih dan bersayap.",
-"Nimfa menempel pada bagian bawah daun.",
-"Jika tanaman digoyang, serangga dewasa dapat beterbangan."
-],
-symptoms:[
-"Daun dapat menguning atau menunjukkan gangguan pertumbuhan.",
-"Embun madu dapat memicu pertumbuhan cendawan jelaga.",
-"Pada kondisi tertentu dapat berperan sebagai penular virus."
-],
+cat:"hama",name:"Kutu Kebul",sci:"Bemisia tabaci",aliases:["whitefly","kutu putih","kutu kebul kedelai"],
+part:"Bagian bawah daun, terutama daun muda.",stage:"Vegetatif hingga generatif.",
+identify:["Serangga dewasa kecil berwarna putih dan bersayap.","Nimfa menempel pada bagian bawah daun.","Jika tanaman digoyang, serangga dewasa dapat beterbangan."],
+symptoms:["Daun dapat menguning atau menunjukkan gangguan pertumbuhan.","Embun madu dapat memicu cendawan jelaga.","Pada kondisi tertentu dapat berperan sebagai penular virus."],
 loss:"Populasi tinggi dapat mengganggu pertumbuhan dan menurunkan hasil. Risiko penyakit virus bergantung pada virus dan kondisi lapangan.",
-monitor:[
-"Balik daun dan periksa nimfa serta serangga dewasa.",
-"Amati beberapa titik lahan, bukan hanya satu tanaman.",
-"Periksa juga keberadaan musuh alami."
-],
-ipm:[
-"Gunakan benih sehat dan kelola gulma inang.",
-"Hindari penggunaan insektisida spektrum luas yang membunuh musuh alami.",
-"Pantau populasi secara berkala.",
-"Tentukan pengendalian berdasarkan kondisi populasi dan rekomendasi petugas."
-],
-chemical:"Jika diperlukan, gunakan produk yang terdaftar untuk kedelai dan kutu kebul sesuai label. Perhatikan kelompok IRAC dan lakukan rotasi cara kerja, bukan sekadar mengganti merek."
+monitor:["Balik daun dan periksa nimfa serta serangga dewasa.","Amati beberapa titik lahan.","Periksa juga keberadaan musuh alami."],
+ipm:["Gunakan benih sehat dan kelola gulma inang.","Hindari insektisida spektrum luas yang membunuh musuh alami.","Pantau populasi secara berkala.","Tentukan pengendalian berdasarkan kondisi populasi."],
+chemical:"Contoh bahan aktif yang digunakan terhadap kutu kebul pada berbagai tanaman antara lain buprofezin, pyriproxyfen, spiromesifen, spirotetramat, imidacloprid, acetamiprid, dan cyantraniliprole. Perhatikan stadia sasaran, rotasi kelompok IRAC, serta label untuk kedelai."
 },
-
 {
-name:"Kutu Daun",
-sci:"Aphis spp.",
-aliases:["aphid","kutu tanaman","kutu daun kedelai"],
-part:"Pucuk, daun muda, dan batang muda.",
-stage:"Terutama fase vegetatif dan pertumbuhan pucuk.",
-identify:[
-"Serangga kecil, lunak, sering bergerombol.",
-"Warna dapat hijau, kuning, atau gelap.",
-"Sering ditemukan bersama semut dan embun madu."
-],
-symptoms:[
-"Daun muda dapat keriting atau menguning.",
-"Pucuk dapat tumbuh tidak normal.",
-"Embun madu dapat memicu cendawan jelaga."
-],
-loss:"Populasi tinggi dapat menghambat pertumbuhan. Beberapa jenis kutu daun juga dapat menularkan virus tanaman.",
-monitor:[
-"Periksa pucuk dan bagian bawah daun.",
-"Catat jumlah koloni pada tanaman contoh.",
-"Amati keberadaan kepik predator dan parasitoid."
-],
-ipm:[
-"Pertahankan musuh alami seperti kumbang koksi dan parasitoid.",
-"Kelola gulma inang di sekitar pertanaman.",
-"Hindari penyemprotan jika populasi masih rendah dan musuh alami melimpah.",
-"Evaluasi perkembangan koloni secara berkala."
-],
-chemical:"Gunakan hanya insektisida yang labelnya mencantumkan kedelai dan sasaran kutu daun yang sesuai. Verifikasi produk dan dosis sebelum aplikasi."
+cat:"hama",name:"Kutu Daun",sci:"Aphis spp.",aliases:["aphid","kutu tanaman","kutu daun kedelai"],
+part:"Pucuk, daun muda, dan batang muda.",stage:"Terutama fase vegetatif dan pertumbuhan pucuk.",
+identify:["Serangga kecil, lunak, sering bergerombol.","Warna dapat hijau, kuning, atau gelap.","Sering ditemukan bersama semut dan embun madu."],
+symptoms:["Daun muda dapat keriting atau menguning.","Pucuk dapat tumbuh tidak normal.","Embun madu dapat memicu cendawan jelaga."],
+loss:"Populasi tinggi dapat menghambat pertumbuhan. Beberapa jenis kutu daun dapat menularkan virus tanaman.",
+monitor:["Periksa pucuk dan bagian bawah daun.","Catat jumlah koloni pada tanaman contoh.","Amati keberadaan kumbang koksi dan parasitoid."],
+ipm:["Pertahankan musuh alami seperti kumbang koksi dan parasitoid.","Kelola gulma inang.","Hindari penyemprotan jika populasi rendah dan musuh alami melimpah.","Evaluasi perkembangan koloni."],
+chemical:"Contoh bahan aktif yang digunakan terhadap kutu daun pada berbagai tanaman antara lain flonicamid, pymetrozine, acetamiprid, imidacloprid, pirimicarb, dan spirotetramat. Rotasikan kelompok IRAC dan pastikan label sesuai kedelai."
 },
-
 {
-name:"Lalat Bibit",
-sci:"Ophiomyia phaseoli",
-aliases:["lalat kacang","bean fly","lalat batang kedelai"],
-part:"Daun lembaga, pangkal batang, dan batang muda.",
-stage:"Fase perkecambahan hingga bibit muda.",
-identify:[
-"Lalat dewasa berukuran kecil dan berwarna gelap.",
-"Larva membuat korokan di jaringan tanaman.",
-"Kerusakan dapat terlihat pada pangkal batang atau jaringan dalam batang."
-],
-symptoms:[
-"Bibit layu atau menguning.",
-"Terlihat korokan pada jaringan batang.",
-"Tanaman muda dapat mati atau pertumbuhannya terhambat."
-],
+cat:"hama",name:"Lalat Bibit",sci:"Ophiomyia phaseoli",aliases:["lalat kacang","bean fly","lalat batang kedelai"],
+part:"Daun lembaga, pangkal batang, dan batang muda.",stage:"Perkecambahan hingga bibit muda.",
+identify:["Lalat dewasa berukuran kecil dan berwarna gelap.","Larva membuat korokan di jaringan tanaman.","Kerusakan dapat terlihat pada pangkal batang atau jaringan dalam batang."],
+symptoms:["Bibit layu atau menguning.","Terlihat korokan pada jaringan batang.","Tanaman muda dapat mati atau pertumbuhannya terhambat."],
 loss:"Kematian tanaman pada awal pertumbuhan menyebabkan populasi tanaman berkurang dan berpotensi menurunkan hasil.",
-monitor:[
-"Periksa tanaman sejak muncul di permukaan tanah.",
-"Cabut beberapa tanaman yang layu untuk memeriksa korokan.",
-"Catat jumlah tanaman mati dan tanaman terserang."
-],
-ipm:[
-"Gunakan benih sehat dan tanam pada kondisi tanah yang sesuai.",
-"Lakukan penanaman serempak bila memungkinkan.",
-"Cabut dan musnahkan tanaman terserang berat secara tepat.",
-"Jaga pertumbuhan awal tanaman agar cepat pulih."
-],
-chemical:"Perlakuan benih atau insektisida hanya boleh dilakukan menggunakan produk yang labelnya mengizinkan penggunaan pada kedelai dan sasaran terkait. Jangan menggunakan produk tanpa petunjuk label."
+monitor:["Periksa tanaman sejak muncul di permukaan tanah.","Cabut beberapa tanaman layu untuk memeriksa korokan.","Catat jumlah tanaman mati dan terserang."],
+ipm:["Gunakan benih sehat dan tanam pada kondisi tanah sesuai.","Lakukan penanaman serempak bila memungkinkan.","Cabut dan musnahkan tanaman terserang berat secara tepat.","Jaga pertumbuhan awal tanaman."],
+chemical:"Perlakuan benih atau insektisida sistemik hanya boleh dilakukan dengan produk yang labelnya mengizinkan penggunaan pada kedelai dan sasaran terkait. Bahan aktif dari kelompok neonicotinoid seperti imidacloprid atau thiamethoxam digunakan pada beberapa sistem perlakuan benih, tetapi izin dan kesesuaian kedelai harus diperiksa."
 },
-
 {
-name:"Uret atau Lundi",
-sci:"Holotrichia spp.",
-aliases:["uret","lundi","larva kumbang tanah"],
-part:"Akar dan pangkal tanaman.",
-stage:"Fase bibit hingga vegetatif.",
-identify:[
-"Larva berbentuk melengkung seperti huruf C.",
-"Tubuh berwarna putih krem dengan kepala lebih gelap.",
-"Ditemukan di dalam tanah dekat perakaran."
-],
-symptoms:[
-"Tanaman layu meskipun tanah cukup lembap.",
-"Akar terpotong atau rusak.",
-"Tanaman mudah dicabut dan dapat mati."
-],
+cat:"hama",name:"Uret atau Lundi",sci:"Holotrichia spp.",aliases:["uret","lundi","larva kumbang tanah"],
+part:"Akar dan pangkal tanaman.",stage:"Bibit hingga vegetatif.",
+identify:["Larva berbentuk melengkung seperti huruf C.","Tubuh berwarna putih krem dengan kepala lebih gelap.","Ditemukan di dalam tanah dekat perakaran."],
+symptoms:["Tanaman layu meskipun tanah cukup lembap.","Akar terpotong atau rusak.","Tanaman mudah dicabut dan dapat mati."],
 loss:"Kerusakan akar menghambat penyerapan air dan unsur hara, mengurangi populasi tanaman dan pertumbuhan.",
-monitor:[
-"Periksa tanah di sekitar tanaman yang layu.",
-"Gali tanah secara hati-hati untuk mencari larva.",
-"Catat sebaran titik serangan."
-],
-ipm:[
-"Lakukan pengolahan tanah yang membantu mengekspos larva ke predator dan kondisi lingkungan.",
-"Ambil larva yang ditemukan saat pengolahan tanah.",
-"Gunakan bahan organik matang dan kelola lahan dengan baik.",
-"Pantau area yang memiliki riwayat serangan."
-],
-chemical:"Penggunaan insektisida tanah harus berdasarkan identifikasi hama dan label resmi yang secara khusus mengizinkan penggunaan pada kedelai. Jangan menaburkan insektisida tanpa petunjuk label."
+monitor:["Periksa tanah di sekitar tanaman layu.","Gali tanah secara hati-hati untuk mencari larva.","Catat sebaran titik serangan."],
+ipm:["Lakukan pengolahan tanah yang membantu mengekspos larva.","Ambil larva yang ditemukan saat pengolahan tanah.","Gunakan bahan organik matang.","Pantau area yang memiliki riwayat serangan."],
+chemical:"Contoh bahan aktif insektisida tanah yang digunakan terhadap larva kumbang pada berbagai tanaman antara lain fipronil, chlorpyrifos, imidacloprid, dan beberapa piretroid tertentu. Penggunaan pada tanah memiliki risiko lingkungan dan organisme bukan sasaran. Jangan menabur atau mengocor bahan aktif tanpa label yang secara khusus mengizinkan penggunaan pada kedelai."
 },
-
 {
-name:"Belalang",
-sci:"Orthoptera spp.",
-aliases:["belalang daun","belalang pemakan daun"],
-part:"Daun dan pucuk.",
-stage:"Dapat menyerang berbagai fase pertumbuhan.",
-identify:[
-"Serangga memiliki kaki belakang besar untuk melompat.",
-"Memiliki alat mulut pengunyah.",
-"Warna dan ukuran bervariasi menurut jenis."
-],
-symptoms:[
-"Daun berlubang atau tepinya terkikis.",
-"Pucuk muda dapat rusak akibat gigitan."
-],
+cat:"hama",name:"Belalang",sci:"Orthoptera spp.",aliases:["belalang daun","belalang pemakan daun"],
+part:"Daun dan pucuk.",stage:"Berbagai fase pertumbuhan.",
+identify:["Serangga memiliki kaki belakang besar untuk melompat.","Memiliki alat mulut pengunyah.","Warna dan ukuran bervariasi menurut jenis."],
+symptoms:["Daun berlubang atau tepinya terkikis.","Pucuk muda dapat rusak akibat gigitan."],
 loss:"Serangan berat dapat mengurangi luas daun dan mengganggu pertumbuhan tanaman.",
-monitor:[
-"Amati tanaman dan tepi lahan.",
-"Periksa keberadaan nimfa dan dewasa.",
-"Catat tingkat kerusakan daun."
-],
-ipm:[
-"Ambil belalang secara mekanis pada area kecil jika memungkinkan.",
-"Kelola gulma dan habitat di sekitar lahan secara bijak.",
-"Pertahankan musuh alami.",
-"Tentukan tindakan berdasarkan tingkat serangan."
-],
-chemical:"Gunakan insektisida hanya jika terdaftar untuk kedelai dan sasaran belalang pada label resmi. Pastikan dosis dan cara aplikasi sesuai label."
+monitor:["Amati tanaman dan tepi lahan.","Periksa keberadaan nimfa dan dewasa.","Catat tingkat kerusakan daun."],
+ipm:["Ambil belalang secara mekanis pada area kecil jika memungkinkan.","Kelola gulma dan habitat di sekitar lahan secara bijak.","Pertahankan musuh alami.","Tentukan tindakan berdasarkan tingkat serangan."],
+chemical:"Contoh bahan aktif insektisida yang digunakan terhadap belalang pada berbagai tanaman antara lain lambda-cyhalothrin, deltamethrin, cypermethrin, alpha-cypermethrin, dan chlorpyrifos. Pastikan produk memang berlabel untuk kedelai dan sasaran belalang."
 },
-
 {
-name:"Penggerek Batang",
-sci:"Kelompok penggerek batang",
+cat:"hama",name:"Penggerek Batang",sci:"Kelompok penggerek batang",
 aliases:["ulat batang","penggerek batang kedelai"],
-part:"Batang dan cabang.",
-stage:"Fase vegetatif hingga generatif, tergantung spesies.",
-identify:[
-"Larva membuat lubang atau gerekan pada batang.",
-"Kadang terdapat serbuk gerekan di sekitar lubang.",
-"Identifikasi spesies perlu pemeriksaan larva atau ngengat dewasa."
-],
-symptoms:[
-"Batang berlubang atau terdapat korokan.",
-"Cabang dapat layu atau patah.",
-"Pertumbuhan tanaman terganggu."
-],
+part:"Batang dan cabang.",stage:"Vegetatif hingga generatif, tergantung spesies.",
+identify:["Larva membuat lubang atau gerekan pada batang.","Kadang terdapat serbuk gerekan di sekitar lubang.","Identifikasi spesies perlu pemeriksaan larva atau ngengat dewasa."],
+symptoms:["Batang berlubang atau terdapat korokan.","Cabang dapat layu atau patah.","Pertumbuhan tanaman terganggu."],
 loss:"Kerusakan jaringan pengangkut dapat menghambat aliran air dan hara, serta menyebabkan cabang atau tanaman mati.",
-monitor:[
-"Periksa lubang gerekan dan serbuk pada batang.",
-"Belah batang contoh yang menunjukkan gejala untuk memastikan penyebab.",
-"Catat tanaman terserang."
-],
-ipm:[
-"Lakukan pengamatan rutin pada batang dan cabang.",
-"Pangkas atau musnahkan bagian terserang jika sesuai dan serangan terbatas.",
-"Kelola sisa tanaman setelah panen.",
-"Pastikan jenis hama sebelum menentukan tindakan."
-],
-chemical:"Nama kelompok ini belum cukup untuk menentukan pestisida. Identifikasi spesies terlebih dahulu, lalu periksa label resmi produk untuk kedelai dan sasaran tersebut."
+monitor:["Periksa lubang gerekan dan serbuk pada batang.","Belah batang contoh yang menunjukkan gejala.","Catat tanaman terserang."],
+ipm:["Lakukan pengamatan rutin pada batang dan cabang.","Pangkas atau musnahkan bagian terserang jika serangan terbatas.","Kelola sisa tanaman setelah panen.","Pastikan jenis hama sebelum menentukan tindakan."],
+chemical:"Bahan aktif untuk penggerek batang bergantung pada spesies dan stadia larva. Pada kelompok ulat Lepidoptera, bahan aktif seperti chlorantraniliprole, emamectin benzoate, indoxacarb, dan spinetoram digunakan pada berbagai tanaman. Larva yang sudah masuk batang lebih sulit dikendalikan. Identifikasi spesies dan periksa label kedelai."
 }
-
 ];
 
-// Elemen halaman
 const search=document.getElementById("search");
 const results=document.getElementById("results");
 const empty=document.getElementById("empty");
 const detail=document.getElementById("detail");
 const home=document.getElementById("home");
+const categories=document.getElementById("categories");
 const resultTitle=document.getElementById("resultTitle");
 const count=document.getElementById("count");
+const backCategory=document.getElementById("backCategory");
+let currentCategory=null;
 
-// Membuat daftar hama
-function render(){
- const q=search.value.trim().toLowerCase();
+const categoryNames={
+ benih:"Penyakit Benih",
+ penyakit:"Penyakit Tanaman Kedelai",
+ hama:"Hama Tanaman Kedelai"
+};
 
- const found=pests.filter(p=>{
-  const text=(p.name+" "+p.sci+" "+p.aliases.join(" ")).toLowerCase();
-  return text.includes(q);
- });
-
+function renderList(list,title){
+ categories.classList.add("hidden");
+ backCategory.classList.remove("hidden");
  results.innerHTML="";
+ resultTitle.textContent=title;
+ count.textContent=list.length+" jenis";
 
- resultTitle.textContent=q
-  ?"Hasil pencarian"
-  :"Daftar hama kedelai";
-
- count.textContent=found.length+" jenis hama";
-
- found.forEach(p=>{
+ list.forEach(p=>{
   const b=document.createElement("button");
-  b.className="pest";
-  b.innerHTML=
-   '<span class="arrow">›</span>'+
-   '<strong>'+p.name+'</strong>'+
-   '<small>'+p.sci+'</small>';
+  b.className="item-card";
+  const strong=document.createElement("strong");
+  strong.textContent=p.name;
+  const small=document.createElement("small");
+  small.textContent=p.sci;
+  const arrow=document.createElement("span");
+  arrow.className="arrow";
+  arrow.textContent="›";
+  b.append(arrow,strong,small);
   b.onclick=()=>showDetail(p);
   results.appendChild(b);
  });
-
- empty.classList.toggle("hidden",found.length!==0);
+ empty.classList.toggle("hidden",list.length!==0);
 }
 
-// Membuat daftar informasi
+function openCategory(cat){
+ currentCategory=cat;
+ search.value="";
+ renderList(entries.filter(p=>p.cat===cat),categoryNames[cat]);
+}
+
+function showCategories(){
+ currentCategory=null;
+ search.value="";
+ categories.classList.remove("hidden");
+ backCategory.classList.add("hidden");
+ results.innerHTML="";
+ empty.classList.add("hidden");
+ resultTitle.textContent="Pilih kategori";
+ count.textContent=entries.length+" informasi tersedia";
+}
+
+function renderSearch(){
+ const q=search.value.trim().toLowerCase();
+ if(!q){
+  showCategories();
+  return;
+ }
+ currentCategory=null;
+ categories.classList.add("hidden");
+ backCategory.classList.add("hidden");
+ const found=entries.filter(p=>{
+  const text=[p.name,p.sci,...p.aliases].join(" ").toLowerCase();
+  return text.includes(q);
+ });
+ renderList(found,"Hasil pencarian");
+ backCategory.classList.add("hidden");
+}
+
 function makeList(items){
  return items.map(x=>"<li>"+x+"</li>").join("");
 }
 
-// Menampilkan detail hama
 function showDetail(p){
  home.classList.add("hidden");
  detail.classList.add("show");
-
+ const catName=categoryNames[p.cat];
  document.getElementById("detailContent").innerHTML=`
+  <span class="type-tag">${catName}</span>
   <h2 class="detail-title">${p.name}</h2>
   <p class="sciname">${p.sci}</p>
-
   <div class="section">
-   <h3>1. Ciri-ciri hama</h3>
+   <h3>1. Ciri-ciri / identifikasi</h3>
    <ul>${makeList(p.identify)}</ul>
   </div>
-
   <div class="section">
-   <h3>2. Bagian tanaman yang diserang</h3>
-   <p>${p.part}</p>
-   <p><b>Fase tanaman:</b> ${p.stage}</p>
+   <h3>2. Bagian tanaman dan fase serangan</h3>
+   <p>${p.part}</p><p><b>Fase:</b> ${p.stage}</p>
   </div>
-
   <div class="section">
-   <h3>3. Gejala serangan</h3>
+   <h3>3. Gejala yang terlihat</h3>
    <ul>${makeList(p.symptoms)}</ul>
   </div>
-
   <div class="section">
    <h3>4. Potensi kerugian</h3>
    <p>${p.loss}</p>
   </div>
-
   <div class="section">
    <h3>5. Cara pengamatan di lapangan</h3>
    <ul>${makeList(p.monitor)}</ul>
   </div>
-
   <div class="section">
    <h3>6. Pengendalian terpadu (PHT)</h3>
    <ul>${makeList(p.ipm)}</ul>
   </div>
-
   <div class="section">
    <h3>7. Pengendalian kimiawi</h3>
    <div class="green">${p.chemical}</div>
-   <p class="hint">
-    Verifikasi registrasi dan label pestisida melalui
-    <a href="https://ap-simpel.pertanian.go.id/home/"
-    target="_blank" rel="noopener">AP-SIMPEL Kementerian Pertanian</a>.
-    Pastikan tanaman, sasaran, dosis, dan cara aplikasi sesuai label yang berlaku.
-   </p>
+   <p class="hint">Nama bahan aktif di atas merupakan referensi untuk membantu mengenali pilihan pengendalian, bukan rekomendasi dosis atau campuran. Selalu periksa label produk, tanaman sasaran, organisme sasaran, dosis, interval aplikasi, interval pra-panen, dan alat pelindung diri. Jangan mencampur pestisida sembarangan.</p>
+   <p class="hint">Referensi informasi pestisida: <a href="https://ap-simpel.pertanian.go.id/home/" target="_blank" rel="noopener">AP-SIMPEL Kementerian Pertanian</a>.</p>
   </div>
-
-  <div class="notice">
-   <b>Ingat:</b> Utamakan pengendalian berdasarkan hasil pengamatan.
-   Tidak semua keberadaan hama harus langsung disemprot.
-   Pertimbangkan populasi hama, musuh alami, fase tanaman,
-   dan ambang pengendalian setempat.
-  </div>
+  <div class="notice"><b>Ingat:</b> Utamakan pengendalian berdasarkan hasil pengamatan. Tidak semua gejala harus langsung disemprot. Pastikan penyebabnya terlebih dahulu karena penyakit jamur, bakteri, virus, dan kerusakan hama memerlukan penanganan berbeda.</div>
  `;
-
  detail.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-// Kembali ke halaman utama
 function closeDetail(){
  detail.classList.remove("show");
  home.classList.remove("hidden");
- search.focus();
+ if(search.value.trim()){
+  renderSearch();
+ }else if(currentCategory){
+  openCategory(currentCategory);
+ }else{
+  showCategories();
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// Pencarian langsung
-search.addEventListener("input",()=>{
- detail.classList.remove("show");
- home.classList.remove("hidden");
- render();
-});
-
-// Tampilkan semua hama saat pertama dibuka
-render();
-
+search.addEventListener("input",renderSearch);
+showCategories();
+count.textContent=entries.length+" informasi tersedia";
 </script>
 </body>
 </html>
