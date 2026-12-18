@@ -1,109 +1,259 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#174b32">
-<title>Soybean SmartGuard | Masspro</title>
+<title>Soybean SmartGuard</title>
 <style>
-:root{--green:#174b32;--green2:#23764a;--mint:#eaf4ed;--ink:#203127;--muted:#64736a;--line:#dce6df;--bg:#f5f8f5;--white:#fff;--amber:#fff4d9;--red:#fff0ed;--blue:#edf4fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(135deg,#123d29,#23764a);color:white;padding:25px 18px 28px}.wrap{max-width:1050px;margin:auto}.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.3px}.logo{width:38px;height:38px;border-radius:12px;background:#ffffff20;display:grid;place-items:center;font-size:22px}
-h1{font-size:clamp(25px,5vw,36px);line-height:1.15;margin:19px 0 8px}.subtitle{color:#e1eee5;max-width:700px;margin:0}
-nav{max-width:1050px;margin:12px auto 0;padding:0 14px;display:flex;gap:8px;flex-wrap:wrap}.navbtn{background:#eaf4ed;color:var(--green);padding:9px 13px;border-radius:30px;font-size:13px}
-main{max-width:1050px;margin:10px auto 40px;padding:0 14px}.panel{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:18px;margin:14px 0;box-shadow:0 5px 20px #153c2410}
-h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:16px 0 5px}.muted{color:var(--muted)}.small{font-size:13px}
-.searchrow{display:flex;gap:9px}.searchrow input{flex:1}
-input,select,textarea{font:inherit;width:100%;padding:12px 13px;border:1px solid #cbd8ce;border-radius:10px;background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:3px solid #23764a22;border-color:var(--green2)}
-button{font:inherit;border:0;border-radius:10px;padding:11px 15px;background:var(--green2);color:#fff;font-weight:650;cursor:pointer}button.secondary{background:#edf3ee;color:var(--green)}button:focus{outline:3px solid #23764a44}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{margin:10px 0}.field label{display:block;font-weight:650;margin-bottom:5px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}.pestcard{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;cursor:pointer;text-align:left;color:var(--ink)}.pestcard:hover{border-color:var(--green2);background:#f8fcf9}.pestcard strong{display:block;color:var(--green);font-size:15px}.pestcard em{font-size:12px;color:var(--muted)}
-.tag{display:inline-block;background:var(--mint);color:var(--green);border-radius:30px;padding:3px 9px;font-size:12px;font-weight:700;margin:3px 4px 3px 0}
-.notice{background:var(--amber);border:1px solid #f0dfb4;padding:12px;border-radius:11px;font-size:13px}.info{background:var(--blue);border:1px solid #d6e4f2;padding:12px;border-radius:11px;font-size:13px}
-.result{display:none}.result.show{display:block}.resulthead{border-bottom:1px solid var(--line);padding-bottom:12px}
-.uploadbox{border:1.5px dashed #aabdaf;border-radius:12px;padding:14px;text-align:center;background:#fbfdfb}#preview{display:none;max-width:100%;max-height:250px;border-radius:10px;margin:12px auto 0}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}ul,ol{padding-left:20px;margin-top:6px}li{margin:4px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}hr{border:0;border-top:1px solid var(--line);margin:16px 0}
-.tabcontent{display:none}.tabcontent.active{display:block}.product{border:1px solid var(--line);padding:13px;border-radius:12px;margin:10px 0}.product strong{color:var(--green)}.status{font-size:12px;font-weight:700;color:#8a5a00;background:#fff4d9;padding:3px 8px;border-radius:20px}
-@media(max-width:620px){.grid,.cards{grid-template-columns:1fr}.searchrow{flex-direction:column}.panel{padding:15px}}
-@media print{header{padding:12px;background:#fff;color:#000}.subtitle{color:#333}nav,.no-print,footer{display:none!important}main{margin:0}.panel{box-shadow:none;break-inside:avoid}.result{display:block!important}}
+:root{--g:#174b32;--g2:#26784d;--bg:#f3f7f3;--ink:#203127;--muted:#68766d;--line:#dce7de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.55}
+header{background:var(--g);color:white;padding:25px 18px 30px}
+.wrap{max-width:850px;margin:auto;padding:0 16px}
+.brand{font-size:13px;letter-spacing:2px;font-weight:bold;color:#cce8d3}
+h1{font-size:28px;line-height:1.2;margin:9px 0}
+header p{margin:8px 0 0;color:#e0eee4}
+main{padding:20px 0 45px}
+.searchbox{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 3px 12px #183b2410}
+.searchbox label{font-weight:bold;display:block;margin-bottom:8px}
+input{width:100%;padding:15px;border:2px solid #cbd9ce;border-radius:11px;font-size:17px;outline:none}
+input:focus{border-color:var(--g2)}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+h2{font-size:20px;margin:23px 0 12px}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pest{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;cursor:pointer;color:var(--ink);font-size:15px}
+.pest:hover,.pest:focus{border-color:var(--g2);background:#edf6ef}
+.pest strong{display:block;color:var(--g);font-size:16px}
+.pest small{color:var(--muted)}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px}
+.panel.show{display:block}
+.back{border:0;background:#e8f2ea;color:var(--g);padding:10px 13px;border-radius:9px;font-weight:bold;cursor:pointer}
+.sciname{color:var(--muted);font-style:italic;margin-top:-8px}
+.section{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.section h3{font-size:16px;color:var(--g);margin:0 0 6px}
+.section p{margin:5px 0}
+.section ul{margin:5px 0;padding-left:21px}
+.notice{background:#fff7df;border:1px solid #f0dfac;padding:12px;border-radius:10px;font-size:14px}
+.green{background:#edf6ef;border:1px solid #d5e8d9;padding:12px;border-radius:10px}
+.empty{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+a{color:var(--g2)}
+@media(max-width:520px){h1{font-size:24px}.results{grid-template-columns:1fr}.panel{padding:14px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><div class="logo">🌱</div><span>SOYBEAN SMARTGUARD</span></div>
-<h1>Kenali Hama Kedelai Lebih Cepat</h1><p class="subtitle">Panduan awal identifikasi, pemantauan, dokumentasi, dan pengelolaan hama untuk kegiatan Soybean Masspro.</p></div></header>
-<nav class="no-print">
-<button class="navbtn" onclick="go('pests')">🔎 Database hama</button>
-<button class="navbtn" onclick="go('pesticides')">🧪 Informasi pestisida</button>
-<button class="navbtn" onclick="go('observation')">📷 Catat pengamatan</button>
-<button class="navbtn" onclick="go('guide')">📘 Panduan</button>
-</nav>
-<main>
-<section id="pests" class="panel tabcontent active">
-<h2>🔎 Database hama kedelai</h2><p class="muted small">Cari nama umum, nama ilmiah, atau bagian tanaman yang diserang. Pilih kartu untuk membaca panduan.</p>
-<div class="searchrow"><input id="search" placeholder="Contoh: ulat grayak, pengisap polong..." aria-label="Cari hama"><button id="clearSearch" class="secondary" type="button">Reset</button></div>
-<div id="cards" class="cards"></div><p id="noResults" class="muted small" hidden>Tidak ditemukan. Coba kata kunci lain atau hubungi tim pendamping untuk verifikasi.</p>
-</section>
-<section id="pesticides" class="panel tabcontent">
-<h2>🧪 Pencarian informasi pestisida</h2>
-<p>Gunakan pencarian resmi Kementerian Pertanian untuk memastikan produk masih terdaftar dan labelnya secara spesifik mencantumkan <strong>tanaman kedelai serta OPT sasaran</strong>.</p>
-<div class="notice"><strong>Penting:</strong> Versi ini tidak menampilkan nama produk, dosis, atau klaim sasaran yang belum diverifikasi. Nama bahan aktif saja tidak cukup untuk menyatakan produk boleh digunakan pada kedelai. Jangan menggunakan dosis dari komoditas lain.</div>
-<div class="product"><strong>Database Pupuk & Pestisida Terdaftar — Kementerian Pertanian</strong><p class="small muted">Portal resmi untuk memeriksa status produk dan informasi pendaftaran.</p><a href="https://ap-simpel.pertanian.go.id/home/" target="_blank" rel="noopener">Buka database resmi Kementan ↗</a></div>
-<div class="product"><strong>SIPERINTIS — Kementerian Pertanian</strong><p class="small muted">Portal layanan perizinan dan akses pencarian pupuk/pestisida terdaftar.</p><a href="https://perizinan.pertanian.go.id/app/" target="_blank" rel="noopener">Buka SIPERINTIS ↗</a></div>
-<div class="field"><label for="pestTarget">Cari berdasarkan hama sasaran</label><select id="pestTarget"><option value="">Pilih hama</option><option>Ulat grayak</option><option>Kepik pengisap polong</option><option>Kepik hijau</option><option>Penggerek polong</option><option>Ulat penggulung daun</option><option>Kutu kebul</option><option>Kutu daun</option><option>Lalat bibit</option></select></div>
-<div class="field"><label for="productSearch">Nama produk / bahan aktif (opsional)</label><input id="productSearch" placeholder="Ketik nama produk atau bahan aktif"></div>
-<button type="button" onclick="searchOfficial()">Buka pencarian resmi</button>
-<p id="officialHint" class="small muted">Pilih hama atau isi nama produk, lalu lanjutkan pemeriksaan di portal resmi. Hasil portal harus dicocokkan dengan label produk terbaru.</p>
-<hr><h3>Checklist verifikasi sebelum pestisida dimasukkan ke database internal</h3>
-<ul><li>Nama dagang dan nomor pendaftaran cocok dengan database Kementan.</li><li>Status pendaftaran masih berlaku pada tanggal pemeriksaan.</li><li>Label mencantumkan kedelai sebagai komoditas penggunaan.</li><li>OPT sasaran pada label sama dengan hama yang ingin dikendalikan.</li><li>Bahan aktif, kadar, formulasi, dosis, volume semprot, interval, dan masa tunggu dicatat persis sesuai label.</li><li>Catat sumber dan tanggal verifikasi; periksa kembali sebelum rekomendasi digunakan.</li></ul>
-</section>
-<section id="observation" class="panel tabcontent">
-<h2>📷 Dokumentasi temuan di lahan</h2><p class="muted small">Foto hanya disimpan sementara di perangkat saat halaman dibuka. Foto tidak dianalisis otomatis oleh AI dan tidak dikirim ke server.</p>
-<div class="uploadbox"><label for="photo"><strong>Pilih atau ambil foto hama/gejala</strong></label><input id="photo" type="file" accept="image/*" capture="environment"><img id="preview" alt="Pratinjau foto yang dipilih"></div>
-<div class="grid">
-<div class="field"><label for="village">Desa / lokasi</label><input id="village" placeholder="Contoh: Desa ..."></div>
-<div class="field"><label for="dateObs">Tanggal pengamatan</label><input id="dateObs" type="date"></div>
-<div class="field"><label for="cropstage">Fase tanaman</label><select id="cropstage"><option value="">Pilih fase</option><option>Vegetatif awal</option><option>Vegetatif lanjut</option><option>Berbunga</option><option>Pembentukan polong</option><option>Pengisian polong</option><option>Pematangan</option></select></div>
-<div class="field"><label for="suspect">Nama hama (jika diketahui)</label><input id="suspect" placeholder="Nama hama atau belum diketahui"></div>
-<div class="field"><label for="count">Jumlah hama yang terlihat</label><input id="count" type="number" min="0" placeholder="Contoh: 5"></div>
-<div class="field"><label for="unit">Satuan pengamatan</label><select id="unit"><option>Per rumpun</option><option>Per tanaman</option><option>Per 10 rumpun</option><option>Per petak contoh</option><option>Belum ditentukan</option></select></div>
-</div>
-<div class="field"><label for="damage">Gejala / kerusakan yang terlihat</label><textarea id="damage" rows="3" placeholder="Contoh: daun berlubang, polong ada bekas tusukan..."></textarea></div>
-<div class="field"><label for="actionTaken">Tindakan yang sudah dilakukan (jika ada)</label><textarea id="actionTaken" rows="2" placeholder="Contoh: monitoring ulang, pengambilan larva manual..."></textarea></div>
-<div class="actions no-print"><button id="makeReport" type="button">Buat ringkasan temuan</button><button id="resetForm" class="secondary" type="button">Kosongkan form</button></div>
-<div class="notice" style="margin-top:13px">Jangan menggunakan hasil foto atau nama dugaan sebagai dasar tunggal penyemprotan. Tingkat serangan perlu dinilai dari pengamatan lapangan, unit sampel yang konsisten, fase tanaman, dan ambang tindakan setempat.</div>
-</section>
-<section id="result" class="panel result"><div class="resulthead"><h2>📋 Ringkasan</h2><p class="muted small">Ringkasan dibuat di perangkat Anda; belum dikirim atau disimpan ke server.</p></div><div id="reportText"></div><div class="actions no-print"><button onclick="window.print()" type="button">Cetak / Simpan PDF</button><button id="copyReport" class="secondary" type="button">Salin ringkasan</button></div></section>
-<section id="guide" class="panel tabcontent">
-<h2>📘 Prinsip pemantauan dan pengelolaan hama</h2>
-<ol><li><strong>Identifikasi awal:</strong> amati bentuk serangga, stadia, bagian tanaman terserang, dan gejala. Foto membantu dokumentasi, bukan diagnosis pasti.</li><li><strong>Sampling konsisten:</strong> gunakan jumlah tanaman/rumpun contoh dan rute pengamatan yang sama agar data antarwaktu dapat dibandingkan.</li><li><strong>Catat fase dan intensitas:</strong> populasi hama harus dibaca bersama fase tanaman, persentase kerusakan, dan sebaran serangan.</li><li><strong>Utamakan PHT:</strong> lakukan budidaya sehat, sanitasi sesuai kebutuhan, pengamatan, konservasi musuh alami, dan tindakan mekanis/biologis bila sesuai.</li><li><strong>Keputusan kimiawi:</strong> hanya jika diperlukan berdasarkan hasil pengamatan dan ambang tindakan yang berlaku. Pastikan produk terdaftar untuk kedelai dan OPT sasaran, lalu ikuti label.</li></ol>
-<div class="info">Aplikasi ini merupakan alat bantu edukasi dan pencatatan untuk Soybean Masspro. Ambang tindakan dapat berbeda menurut lokasi, musim, varietas, fase tanaman, dan pedoman teknis yang digunakan. Validasi dengan POPT/penyuluh atau petugas perlindungan tanaman setempat.</div>
-<p class="small muted">Versi 2.0 • Prototype edukasi dan pencatatan • Soybean Masspro</p>
-</section>
+<header>
+ <div class="wrap">
+  <div class="brand">PANDUAN LAPANGAN KEDELAI</div>
+  <h1>SOYBEAN SMARTGUARD</h1>
+  <p>Kenali hama, pahami gejala serangan, dan pelajari pengendalian terpadu.</p>
+ </div>
+</header>
+<main class="wrap">
+ <div class="searchbox">
+  <label for="search">🔎 Cari nama hama kedelai</label>
+  <input id="search" type="search" placeholder="Contoh: ulat grayak, kepik hijau..." autocomplete="off">
+  <p class="hint">Ketik nama hama atau nama ilmiahnya. Klik nama hama untuk melihat informasi lengkap.</p>
+ </div>
+
+ <h2 id="resultTitle">Pilih hama yang ingin diketahui</h2>
+ <div class="results" id="results"></div>
+ <div id="empty" class="empty" hidden>
+  <strong>Nama hama belum ditemukan.</strong>
+  <p>Silakan periksa kembali penulisannya atau kirim foto kepada pendamping AIO untuk membantu identifikasi.</p>
+ </div>
+
+ <article class="panel" id="detail">
+  <button class="back" onclick="closeDetail()">← Kembali ke daftar hama</button>
+  <div id="detailContent"></div>
+ </article>
+
+ <div class="notice" style="margin-top:20px">
+  <strong>Perhatian:</strong> Informasi ini merupakan panduan awal. Pastikan identifikasi hama melalui pengamatan lapangan. Jangan menentukan penyemprotan hanya berdasarkan satu foto.
+ </div>
 </main>
-<footer>Informasi bersifat panduan awal. Gunakan pestisida terdaftar sesuai label resmi dan arahan petugas berwenang.</footer>
+<footer>Soybean SmartGuard · Panduan pengamatan dan pengendalian hama kedelai</footer>
+
 <script>
 const pests = [
-{id:"spodoptera",name:"Ulat grayak",latin:"Spodoptera litura",part:"Daun",symptoms:"Larva memakan daun. Gejala berupa lubang tidak beraturan, sisa epidermis, hingga daun habis pada serangan berat.",risk:"Risiko meningkat jika jumlah larva dan luas kerusakan bertambah. Nilai berdasarkan jumlah larva per rumpun/plot dan persentase kerusakan daun.",stage:"Terutama fase vegetatif; kerusakan daun juga perlu diperhatikan pada fase generatif.",monitor:"Periksa permukaan atas dan bawah daun, kelompok telur/larva, jumlah larva, dan persentase daun rusak.",control:["Lakukan pengamatan teratur dan catat sebaran serangan.","Pada area terbatas, kumpulkan kelompok telur atau larva bila memungkinkan dan aman.","Pertahankan musuh alami; hindari aplikasi insektisida rutin tanpa dasar pengamatan.","Jika ambang tindakan terpenuhi, konsultasikan pilihan pengendalian terdaftar dan ikuti label."]},
-{id:"riptortus",name:"Kepik pengisap polong",latin:"Riptortus linearis",part:"Polong dan biji",symptoms:"Nimfa dan dewasa menusuk serta mengisap polong/biji. Biji dapat keriput atau berubah kualitas.",risk:"Dapat menurunkan kualitas dan hasil biji, terutama saat pembentukan hingga pengisian polong.",stage:"Pembentukan polong sampai pengisian polong.",monitor:"Amati jumlah nimfa dan dewasa pada tanaman contoh serta kondisi polong. Catat jumlah per rumpun atau unit pengamatan yang ditetapkan tim.",control:["Lakukan pengamatan rutin sejak pembentukan polong.","Catat populasi nimfa dan dewasa pada tanaman contoh.","Jaga konservasi musuh alami dan hindari tindakan yang tidak diperlukan.","Tentukan pengendalian berdasarkan ambang tindakan lokal dan rekomendasi petugas."]},
-{id:"nezara",name:"Kepik hijau",latin:"Nezara viridula",part:"Polong dan biji",symptoms:"Nimfa dan imago menusuk jaringan tanaman, terutama polong. Biji dapat mengalami kerusakan atau penurunan mutu.",risk:"Perlu perhatian ketika populasi ditemukan pada fase pembentukan dan pengisian polong.",stage:"Pembentukan polong dan pengisian biji.",monitor:"Identifikasi nimfa dan dewasa, hitung pada tanaman contoh, dan periksa polong yang menunjukkan gejala tusukan.",control:["Pantau populasi pada fase generatif.","Catat tingkat kerusakan polong dan sebaran serangan.","Pertimbangkan pengendalian terpadu dan pelestarian musuh alami.","Gunakan pestisida hanya bila diperlukan, terdaftar untuk sasaran, dan sesuai label serta arahan petugas."]},
-{id:"etiella",name:"Penggerek polong",latin:"Etiella zinckenella",part:"Polong dan biji",symptoms:"Larva masuk ke dalam polong dan memakan biji. Periksa lubang masuk, kotoran larva, atau biji yang rusak di dalam polong.",risk:"Larva berada di dalam polong sehingga pengamatan gejala awal penting. Kerusakan dapat langsung mengenai biji.",stage:"Pembentukan polong hingga pengisian biji.",monitor:"Periksa polong secara berkala, termasuk tanda lubang masuk dan keberadaan larva/kotoran.",control:["Lakukan pemeriksaan polong pada tanaman contoh.","Catat persentase polong terserang dan sebarannya.","Kelola sisa tanaman terserang sesuai praktik sanitasi yang dianjurkan.","Konsultasikan tindakan yang tepat berdasarkan fase hama dan rekomendasi perlindungan tanaman."]},
-{id:"lamprosema",name:"Ulat penggulung daun",latin:"Lamprosema indicata",part:"Daun",symptoms:"Daun terlipat atau tergulung dan dapat direkatkan oleh benang halus; larva berada di dalam lipatan dan memakan jaringan daun.",risk:"Kerusakan mengurangi luas daun efektif. Tingkat risiko dipengaruhi jumlah daun tergulung dan intensitas serangan.",stage:"Umumnya perlu diamati pada fase vegetatif.",monitor:"Hitung daun tergulung pada tanaman contoh dan buka beberapa gulungan untuk memastikan larva.",control:["Periksa daun tergulung dan pastikan penyebabnya.","Pada serangan terbatas, buang bagian terserang bila praktis dan tidak menyebarkan larva.","Lakukan monitoring ulang untuk melihat perkembangan.","Tentukan tindakan lanjutan bersama petugas berdasarkan tingkat serangan."]},
-{id:"bemisia",name:"Kutu kebul",latin:"Bemisia tabaci",part:"Daun",symptoms:"Serangga kecil berwarna putih biasanya berada di bawah daun. Nimfa menetap pada permukaan bawah daun; beberapa populasi dapat berperan sebagai vektor virus.",risk:"Risiko dipengaruhi kepadatan populasi, keberadaan penyakit virus, dan kondisi pertanaman.",stage:"Perlu dipantau sejak fase vegetatif hingga generatif.",monitor:"Balik daun dan amati imago serta nimfa pada beberapa tanaman contoh. Periksa juga gejala mosaik/keriting yang perlu diagnosis terpisah.",control:["Gunakan benih sehat dan lakukan pemantauan rutin.","Kendalikan gulma inang sesuai rekomendasi setempat.","Hindari penggunaan insektisida yang dapat mengganggu musuh alami tanpa kebutuhan.","Jika dicurigai ada virus, minta konfirmasi petugas karena gejala tidak cukup untuk memastikan penyebab."]},
-{id:"aphis",name:"Kutu daun",latin:"Aphis spp.",part:"Daun dan pucuk",symptoms:"Koloni serangga kecil berkumpul pada pucuk atau bagian bawah daun. Dapat menyebabkan daun/pucuk keriting dan menghasilkan embun madu.",risk:"Populasi tinggi dapat menghambat pertumbuhan; beberapa jenis kutu daun dapat menularkan virus tanaman.",stage:"Terutama pucuk dan pertumbuhan vegetatif, tetapi dapat ditemukan pada fase lain.",monitor:"Periksa pucuk dan bawah daun, catat jumlah tanaman berkoloni dan keberadaan semut atau musuh alami.",control:["Pantau perkembangan koloni dan musuh alami seperti kepik predator.","Kelola gulma inang sesuai panduan budidaya.","Hindari pemupukan nitrogen berlebihan.","Tentukan pengendalian berdasarkan tingkat populasi dan arahan petugas."]},
-{id:"ophio",name:"Lalat bibit",latin:"Ophiomyia phaseoli",part:"Batang dan pangkal tanaman muda",symptoms:"Larva membuat gerekan pada jaringan batang/pangkal tanaman muda. Tanaman dapat layu, tumbuh terhambat, atau mati.",risk:"Gangguan pada fase awal dapat menyebabkan kehilangan populasi tanaman.",stage:"Perkecambahan hingga fase bibit/muda.",monitor:"Periksa tanaman muda yang layu atau mati, belah bagian pangkal/batang untuk mencari gerekan dan larva dengan hati-hati.",control:["Gunakan benih bermutu dan lakukan penanaman sesuai rekomendasi setempat.","Pantau kemunculan tanaman dan tanaman yang layu/mati sejak awal.","Catat persentase tanaman terserang pada petak contoh.","Konsultasikan tindakan pencegahan/pengendalian yang sesuai dengan petugas perlindungan tanaman."]}
+{
+name:"Ulat Grayak", sci:"Spodoptera litura",
+aliases:["ulat tentara","ulat daun","grayak","armyworm"],
+part:"Daun, terutama daun muda dan daun tua.",
+stage:"Dapat menyerang fase vegetatif hingga generatif.",
+identify:["Larva memiliki warna tubuh bervariasi, umumnya gelap dengan garis pada sisi tubuh.","Larva muda sering ditemukan berkelompok.","Larva lebih besar memakan daun dan dapat berpindah antartanaman."],
+symptoms:["Daun berlubang tidak beraturan.","Pada serangan berat, helaian daun dapat habis dan tersisa tulang daun."],
+loss:"Kehilangan luas daun mengurangi kemampuan fotosintesis. Serangan berat dapat menghambat pertumbuhan dan menurunkan hasil.",
+monitor:["Periksa bagian bawah daun dan pucuk tanaman.","Cari kelompok telur, larva kecil, serta kotoran larva.","Catat jumlah tanaman terserang dan tingkat kerusakan daun."],
+ipm:["Lakukan pengamatan rutin dan tandai lokasi serangan.","Ambil kelompok telur dan larva jika jumlahnya masih sedikit.","Jaga keberadaan musuh alami dan hindari penggunaan insektisida yang tidak diperlukan.","Gunakan insektisida hanya jika hasil pengamatan memenuhi ambang pengendalian setempat."],
+chemical:"Jika pengendalian kimia diperlukan, pilih insektisida yang pada label resminya terdaftar untuk tanaman kedelai dan sasaran ulat grayak. Periksa bahan aktif, dosis, interval aplikasi, interval pra-panen, dan kelompok IRAC. Belum ada merek atau dosis yang ditampilkan sebelum verifikasi label."
+},
+{
+name:"Kepik Pengisap Polong", sci:"Riptortus linearis",
+aliases:["kepik polong","kepik cokelat","kepik pengisap"],
+part:"Polong dan biji kedelai.",
+stage:"Terutama fase pembentukan polong hingga pengisian biji.",
+identify:["Serangga dewasa berbentuk memanjang dengan warna cokelat.","Memiliki alat mulut penusuk-pengisap.","Nimfa dan dewasa dapat ditemukan pada tanaman."],
+symptoms:["Polong dapat menunjukkan bekas tusukan.","Biji menjadi keriput, berubah bentuk, atau tidak berkembang sempurna.","Biji dapat mengalami penurunan mutu."],
+loss:"Pengisapan cairan biji dapat mengurangi bobot, kualitas, dan daya tumbuh benih.",
+monitor:["Periksa polong dan bagian tanaman pada pagi atau sore hari.","Amati jumlah nimfa dan serangga dewasa pada sejumlah tanaman contoh.","Catat populasi per satuan pengamatan."],
+ipm:["Lakukan pengamatan sejak awal pembentukan polong.","Pertahankan musuh alami di pertanaman.","Kendalikan gulma inang di sekitar lahan secara tepat.","Tentukan tindakan berdasarkan populasi dan ambang pengendalian setempat."],
+chemical:"Gunakan hanya insektisida yang label resminya secara jelas mencantumkan kedelai dan kepik pengisap polong atau sasaran yang sesuai. Nama produk dan dosis perlu diverifikasi sebelum direkomendasikan."
+},
+{
+name:"Kepik Hijau", sci:"Nezara viridula",
+aliases:["kepik hijau polong","green stink bug"],
+part:"Polong dan biji.",
+stage:"Pembentukan polong sampai pengisian biji.",
+identify:["Serangga dewasa umumnya berwarna hijau dan berbentuk seperti perisai.","Memiliki alat mulut penusuk-pengisap.","Telur biasanya diletakkan berkelompok."],
+symptoms:["Terdapat bekas tusukan pada polong atau biji.","Biji dapat keriput, berubah warna, atau tidak terisi sempurna."],
+loss:"Serangan dapat menurunkan bobot biji, mutu hasil, dan kualitas benih.",
+monitor:["Periksa bagian polong dan permukaan tanaman.","Amati kelompok telur, nimfa, dan serangga dewasa.","Catat populasi pada tanaman contoh."],
+ipm:["Lakukan pemantauan teratur selama pembentukan polong.","Pertahankan predator dan parasitoid alami.","Hindari penyemprotan rutin tanpa hasil pengamatan.","Gunakan tindakan kimia hanya jika ambang pengendalian terpenuhi."],
+chemical:"Pilih produk yang terdaftar untuk kedelai dan sasaran kepik hijau berdasarkan label resmi terbaru. Merek dan dosis belum dicantumkan sebelum verifikasi."
+},
+{
+name:"Penggerek Polong", sci:"Etiella zinckenella",
+aliases:["ulat penggerek polong","penggerek biji"],
+part:"Polong dan biji kedelai.",
+stage:"Fase pembentukan dan pengisian polong.",
+identify:["Larva hidup dan makan di dalam polong.","Larva dapat memiliki warna kehijauan hingga kemerahan.","Terdapat lubang masuk dan kotoran pada polong."],
+symptoms:["Polong berlubang atau menunjukkan bekas gerekan.","Biji di dalam polong rusak atau habis dimakan.","Kotoran larva dapat terlihat di sekitar lubang gerekan."],
+loss:"Kerusakan langsung pada polong dan biji dapat menurunkan hasil serta mutu benih.",
+monitor:["Periksa polong muda dan polong yang menunjukkan lubang.","Belah beberapa polong contoh untuk memastikan keberadaan larva.","Catat persentase polong terserang."],
+ipm:["Lakukan pengamatan sejak pembentukan polong.","Petik dan musnahkan polong terserang sesuai cara yang aman.","Jaga kebersihan lahan dan pengelolaan sisa tanaman.","Utamakan pemantauan fase awal sebelum larva masuk ke dalam polong."],
+chemical:"Pengendalian kimia perlu mempertimbangkan waktu aplikasi karena larva yang sudah berada di dalam polong lebih sulit dijangkau. Gunakan hanya produk berlabel resmi untuk kedelai dan sasaran yang sesuai."
+},
+{
+name:"Ulat Penggulung Daun", sci:"Lamprosema indicata",
+aliases:["penggulung daun","ulat lipat daun"],
+part:"Daun.",
+stage:"Umumnya fase vegetatif, tetapi dapat ditemukan pada fase berikutnya.",
+identify:["Larva hidup di dalam daun yang digulung atau dilipat.","Daun direkatkan dengan benang sutera.","Larva memakan jaringan daun dari dalam gulungan."],
+symptoms:["Daun menggulung atau terlipat.","Terdapat bekas gigitan dan jaringan daun yang rusak di dalam gulungan."],
+loss:"Kerusakan daun mengurangi luas daun aktif dan dapat mengganggu pertumbuhan jika serangan berat.",
+monitor:["Buka beberapa daun yang menggulung untuk memeriksa larva.","Hitung tanaman atau daun terserang pada tanaman contoh."],
+ipm:["Periksa daun secara rutin.","Buka dan musnahkan gulungan daun yang berisi larva jika serangan terbatas.","Pertahankan musuh alami.","Gunakan insektisida hanya jika diperlukan berdasarkan hasil pengamatan."],
+chemical:"Gunakan insektisida yang terdaftar untuk kedelai dan sasaran ulat yang sesuai pada label. Pastikan sasaran tercantum, bukan hanya mengandalkan kesamaan nama bahan aktif."
+},
+{
+name:"Kutu Kebul", sci:"Bemisia tabaci",
+aliases:["whitefly","kutu putih","kutu kebul kedelai"],
+part:"Bagian bawah daun, terutama daun muda.",
+stage:"Dapat ditemukan sejak fase vegetatif hingga generatif.",
+identify:["Serangga dewasa kecil berwarna putih dan bersayap.","Nimfa menempel pada bagian bawah daun.","Jika tanaman digoyang, serangga dewasa dapat beterbangan."],
+symptoms:["Daun dapat menguning atau menunjukkan gangguan pertumbuhan.","Embun madu dapat memicu pertumbuhan cendawan jelaga.","Pada kondisi tertentu dapat berperan sebagai penular virus."],
+loss:"Populasi tinggi dapat mengganggu pertumbuhan dan menurunkan hasil. Risiko penyakit virus bergantung pada virus dan kondisi lapangan.",
+monitor:["Balik daun dan periksa nimfa serta serangga dewasa.","Amati beberapa titik lahan, bukan hanya satu tanaman.","Periksa juga keberadaan musuh alami."],
+ipm:["Gunakan benih sehat dan kelola gulma inang.","Hindari penggunaan insektisida spektrum luas yang membunuh musuh alami.","Pantau populasi secara berkala.","Tentukan pengendalian berdasarkan kondisi populasi dan rekomendasi petugas."],
+chemical:"Jika diperlukan, gunakan produk yang terdaftar untuk kedelai dan kutu kebul sesuai label. Perhatikan kelompok IRAC dan lakukan rotasi cara kerja, bukan sekadar mengganti merek."
+},
+{
+name:"Kutu Daun", sci:"Aphis spp.",
+aliases:["aphid","kutu tanaman","kutu daun kedelai"],
+part:"Pucuk, daun muda, dan batang muda.",
+stage:"Terutama fase vegetatif dan pertumbuhan pucuk.",
+identify:["Serangga kecil, lunak, sering bergerombol.","Warna dapat hijau, kuning, atau gelap.","Sering ditemukan bersama semut dan embun madu."],
+symptoms:["Daun muda dapat keriting atau menguning.","Pucuk dapat tumbuh tidak normal.","Embun madu dapat memicu cendawan jelaga."],
+loss:"Populasi tinggi dapat menghambat pertumbuhan. Beberapa jenis kutu daun juga dapat menularkan virus tanaman.",
+monitor:["Periksa pucuk dan bagian bawah daun.","Catat jumlah koloni pada tanaman contoh.","Amati keberadaan kepik predator dan parasitoid."],
+ipm:["Pertahankan musuh alami seperti kumbang koksi dan parasitoid.","Kelola gulma inang di sekitar pertanaman.","Hindari penyemprotan jika populasi masih rendah dan musuh alami melimpah.","Evaluasi perkembangan koloni secara berkala."],
+chemical:"Gunakan hanya insektisida yang labelnya mencantumkan kedelai dan sasaran kutu daun yang sesuai. Verifikasi produk dan dosis sebelum aplikasi."
+},
+{
+name:"Lalat Bibit", sci:"Ophiomyia phaseoli",
+aliases:["lalat kacang","bean fly","lalat batang kedelai"],
+part:"Daun lembaga, pangkal batang, dan batang muda.",
+stage:"Fase perkecambahan hingga bibit muda.",
+identify:["Lalat dewasa berukuran kecil dan berwarna gelap.","Larva membuat korokan di jaringan tanaman.","Kerusakan dapat terlihat pada pangkal batang atau jaringan dalam batang."],
+symptoms:["Bibit layu atau menguning.","Terlihat korokan pada jaringan batang.","Tanaman muda dapat mati atau pertumbuhannya terhambat."],
+loss:"Kematian tanaman pada awal pertumbuhan menyebabkan populasi tanaman berkurang dan berpotensi menurunkan hasil.",
+monitor:["Periksa tanaman sejak muncul di permukaan tanah.","Cabut beberapa tanaman yang layu untuk memeriksa korokan.","Catat jumlah tanaman mati dan tanaman terserang."],
+ipm:["Gunakan benih sehat dan tanam pada kondisi tanah yang sesuai.","Lakukan penanaman serempak bila memungkinkan.","Cabut dan musnahkan tanaman terserang berat secara tepat.","Jaga pertumbuhan awal tanaman agar cepat pulih."],
+chemical:"Perlakuan benih atau insektisida hanya boleh dilakukan menggunakan produk yang labelnya mengizinkan penggunaan pada kedelai dan sasaran terkait. Jangan menggunakan produk tanpa petunjuk label."
+},
+{
+name:"Uret atau Lundi", sci:"Holotrichia spp.",
+aliases:["uret","lundi","larva kumbang tanah"],
+part:"Akar dan pangkal tanaman.",
+stage:"Fase bibit hingga vegetatif.",
+identify:["Larva berbentuk melengkung seperti huruf C.","Tubuh berwarna putih krem dengan kepala lebih gelap.","Ditemukan di dalam tanah dekat perakaran."],
+symptoms:["Tanaman layu meskipun tanah cukup lembap.","Akar terpotong atau rusak.","Tanaman mudah dicabut dan dapat mati."],
+loss:"Kerusakan akar menghambat penyerapan air dan unsur hara, mengurangi populasi tanaman dan pertumbuhan.",
+monitor:["Periksa tanah di sekitar tanaman yang layu.","Gali tanah secara hati-hati untuk mencari larva.","Catat sebaran titik serangan."],
+ipm:["Lakukan pengolahan tanah yang membantu mengekspos larva ke predator dan kondisi lingkungan.","Ambil larva yang ditemukan saat pengolahan tanah.","Gunakan bahan organik matang dan kelola lahan dengan baik.","Pantau area yang memiliki riwayat serangan."],
+chemical:"Penggunaan insektisida tanah harus berdasarkan identifikasi hama dan label resmi yang secara khusus mengizinkan penggunaan pada kedelai. Jangan menaburkan insektisida tanpa petunjuk label."
+},
+{
+name:"Belalang", sci:"Orthoptera spp.",
+aliases:["belalang daun","belalang pemakan daun"],
+part:"Daun dan pucuk.",
+stage:"Dapat menyerang berbagai fase pertumbuhan.",
+identify:["Serangga memiliki kaki belakang besar untuk melompat.","Memiliki alat mulut pengunyah.","Warna dan ukuran bervariasi menurut jenis."],
+symptoms:["Daun berlubang atau tepinya terkikis.","Pucuk muda dapat rusak akibat gigitan."],
+loss:"Serangan berat dapat mengurangi luas daun dan mengganggu pertumbuhan tanaman.",
+monitor:["Amati tanaman dan tepi lahan.","Periksa keberadaan nimfa dan dewasa.","Catat tingkat kerusakan daun."],
+ipm:["Ambil belalang secara mekanis pada area kecil jika memungkinkan.","Kelola gulma dan habitat di sekitar lahan secara bijak.","Pertahankan musuh alami.","Tentukan tindakan berdasarkan tingkat serangan."],
+chemical:"Gunakan insektisida hanya jika terdaftar untuk kedelai dan sasaran belalang pada label resmi. Pastikan dosis dan cara aplikasi sesuai label."
+},
+{
+name:"Penggerek Batang", sci:"Kelompok penggerek batang",
+aliases:["ulat batang","penggerek batang kedelai"],
+part:"Batang dan cabang.",
+stage:"Fase vegetatif hingga generatif, tergantung spesies.",
+identify:["Larva membuat lubang atau gerekan pada batang.","Kadang terdapat serbuk gerekan di sekitar lubang.","Identifikasi spesies perlu pemeriksaan larva atau ngengat dewasa."],
+symptoms:["Batang berlubang atau terdapat korokan.","Cabang dapat layu atau patah.","Pertumbuhan tanaman terganggu."],
+loss:"Kerusakan jaringan pengangkut dapat menghambat aliran air dan hara, serta menyebabkan cabang atau tanaman mati.",
+monitor:["Periksa lubang gerekan dan serbuk pada batang.","Belah batang contoh yang menunjukkan gejala untuk memastikan penyebab.","Catat tanaman terserang."],
+ipm:["Lakukan pengamatan rutin pada batang dan cabang.","Pangkas atau musnahkan bagian terserang jika sesuai dan serangan terbatas.","Kelola sisa tanaman setelah panen.","Pastikan jenis hama sebelum menentukan tindakan."],
+chemical:"Nama kelompok ini belum cukup untuk menentukan pestisida. Identifikasi spesies terlebih dahulu, lalu periksa label resmi produk untuk kedelai dan sasaran tersebut."
+}
 ];
-const cards=document.getElementById('cards'),search=document.getElementById('search'),noResults=document.getElementById('noResults');
-function renderCards(q=""){let filtered=pests.filter(p=>(p.name+" "+p.latin+" "+p.part).toLowerCase().includes(q.toLowerCase()));cards.innerHTML="";filtered.forEach(p=>{let b=document.createElement('button');b.className="pestcard";b.type="button";b.innerHTML=`<strong>${p.name}</strong><em>${p.latin}</em><div><span class="tag">${p.part}</span></div>`;b.addEventListener('click',()=>showPest(p.id));cards.appendChild(b)});noResults.hidden=filtered.length>0}
-function showPest(id){let p=pests.find(x=>x.id===id);if(!p)return;let html=`<div class="resulthead"><span class="tag">Panduan hama</span><h2>${p.name}</h2><em class="muted">${p.latin}</em></div><h3>Bagian tanaman yang diserang</h3><p>${p.part}</p><h3>Gejala umum</h3><p>${p.symptoms}</p><h3>Potensi risiko</h3><p>${p.risk}</p><h3>Fase tanaman yang perlu dipantau</h3><p>${p.stage}</p><h3>Apa yang perlu diamati?</h3><p>${p.monitor}</p><h3>Rekomendasi pengelolaan terpadu</h3><ul>${p.control.map(x=>`<li>${x}</li>`).join('')}</ul><div class="notice">Informasi ini merupakan panduan awal. Pastikan identifikasi dan ambang tindakan dikonfirmasi oleh petugas/penyuluh berdasarkan kondisi setempat.</div>`;document.getElementById('reportText').innerHTML=html;let r=document.getElementById('result');r.classList.add('show');r.scrollIntoView({behavior:'smooth',block:'start'});}
-function go(id){document.querySelectorAll('.tabcontent').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
-function searchOfficial(){let pest=document.getElementById('pestTarget').value,term=document.getElementById('productSearch').value.trim();let q=[pest,term].filter(Boolean).join(' ');document.getElementById('officialHint').textContent=q?'Kata kunci yang perlu dicari di portal resmi: '+q+'. Cocokkan komoditas, OPT sasaran, nomor pendaftaran, status izin, dan label.':'Silakan cari produk atau hama langsung di portal resmi.';window.open('https://ap-simpel.pertanian.go.id/home/','_blank','noopener')}
-search.addEventListener('input',()=>renderCards(search.value));document.getElementById('clearSearch').addEventListener('click',()=>{search.value='';renderCards()});
-const photo=document.getElementById('photo'),preview=document.getElementById('preview');photo.addEventListener('change',()=>{let f=photo.files[0];if(f){if(preview.dataset.url)URL.revokeObjectURL(preview.dataset.url);let u=URL.createObjectURL(f);preview.src=u;preview.dataset.url=u;preview.style.display='block'}else{preview.style.display='none'}});
-function esc(s){return String(s||"-").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.getElementById('makeReport').addEventListener('click',()=>{let fields={Tanggal:document.getElementById('dateObs').value,Lokasi:document.getElementById('village').value,Fase:document.getElementById('cropstage').value,"Dugaan hama":document.getElementById('suspect').value,"Jumlah terlihat":document.getElementById('count').value,Satuan:document.getElementById('unit').value,Gejala:document.getElementById('damage').value,"Tindakan dilakukan":document.getElementById('actionTaken').value};let out='<h3>Data pengamatan</h3><ul>'+Object.entries(fields).map(([k,v])=>`<li><strong>${k}:</strong> ${esc(v)}</li>`).join('')+'</ul><p class="small muted">Foto terpilih: '+(photo.files[0]?esc(photo.files[0].name):'Tidak ada')+'</p><div class="notice">Status: perlu verifikasi petugas. Form ini belum mengirim data ke tim AIO.</div>';document.getElementById('reportText').innerHTML=out;let r=document.getElementById('result');r.classList.add('show');r.scrollIntoView({behavior:'smooth'})});
-document.getElementById('resetForm').addEventListener('click',()=>{['village','dateObs','cropstage','suspect','count','damage','actionTaken'].forEach(id=>document.getElementById(id).value='');document.getElementById('unit').selectedIndex=0;photo.value='';preview.style.display='none'});
-document.getElementById('copyReport').addEventListener('click',async()=>{let t=document.getElementById('reportText').innerText;try{await navigator.clipboard.writeText(t);alert('Ringkasan disalin.')}catch(e){alert('Tidak dapat menyalin otomatis. Silakan gunakan Cetak / Simpan PDF.')}});
-renderCards();document.getElementById('dateObs').value=new Date().toISOString().slice(0,10);
+
+const search = document.getElementById("search");
+const results = document.getElementById("results");
+const empty = document.getElementById("empty");
+const detail = document.getElementById("detail");
+const resultTitle = document.getElementById("resultTitle");
+
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const found=pests.filter(p=>(p.name+" "+p.sci+" "+p.aliases.join(" ")).toLowerCase().includes(q));
+ results.innerHTML="";
+ resultTitle.textContent=q ? "Hasil pencarian ("+found.length+")" : "Pilih hama yang ingin diketahui";
+ found.forEach((p)=>{
+  const b=document.createElement("button");
+  b.className="pest";
+  b.innerHTML="<strong>"+p.name+"</strong><small>"+p.sci+"</small>";
+  b.onclick=()=>showDetail(p);
+  results.appendChild(b);
+ });
+ empty.hidden=found.length!==0;
+}
+function showDetail(p){
+ detail.classList.add("show");
+ detail.scrollIntoView({behavior:"smooth",block:"start"});
+ document.getElementById("detailContent").innerHTML=`
+ <h2>${p.name}</h2>
+ <p class="sciname">${p.sci}</p>
+ <div class="section"><h3>1. Ciri-ciri hama</h3><ul>${p.identify.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="section"><h3>2. Bagian tanaman yang diserang</h3><p>${p.part}</p><p><b>Fase tanaman:</b> ${p.stage}</p></div>
+ <div class="section"><h3>3. Gejala serangan</h3><ul>${p.symptoms.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="section"><h3>4. Potensi kerugian</h3><p>${p.loss}</p></div>
+ <div class="section"><h3>5. Cara pengamatan</h3><ul>${p.monitor.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="section"><h3>6. Pengendalian PHT</h3><ul>${p.ipm.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="section"><h3>7. Pengendalian kimiawi</h3><div class="green">${p.chemical}</div>
+ <p class="hint">Verifikasi registrasi dan label pestisida melalui <a href="https://ap-simpel.pertanian.go.id/home/" target="_blank" rel="noopener">AP-SIMPEL Kementerian Pertanian</a>. Pastikan tanaman, sasaran, dosis, dan cara aplikasi sesuai label yang berlaku.</p></div>
+ <div class="notice" style="margin-top:16px">Informasi ini merupakan panduan awal. Sesuaikan keputusan pengendalian dengan hasil pengamatan, ambang pengendalian setempat, dan arahan petugas perlindungan tanaman.</div>`;
+}
+function closeDetail(){
+ detail.classList.remove("show");
+ search.focus();
+}
+search.addEventListener("input",render);
+render();
 </script>
-</body></html>
+</body>
+</html>
