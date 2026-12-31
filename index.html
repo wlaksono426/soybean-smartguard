@@ -101,6 +101,11 @@ a{color:var(--green2)}
     <strong>Hama Tanaman Kedelai</strong>
     <small>Hama daun, batang, akar, bunga, dan polong.</small>
    </button>
+   <button class="category-card" onclick="openSOP()">
+    <span class="category-icon">📖</span>
+    <strong>SOP Budidaya Kedelai</strong>
+    <small>Panduan visual tahapan budidaya kedelai AIO.</small>
+   </button>
   </div>
   <div class="results" id="results"></div>
   <div class="empty hidden" id="empty">
@@ -116,6 +121,19 @@ a{color:var(--green2)}
   <button class="back" onclick="closeDetail()">← Kembali ke daftar</button>
   <div id="detailContent"></div>
  </article>
+
+ <section class="panel" id="sopPanel">
+  <button class="back" onclick="closeSOP()">← Kembali ke menu utama</button>
+  <h2 class="detail-title">SOP Budidaya Kedelai</h2>
+  <p class="hint">Panduan visual tahapan budidaya kedelai. Klik poster untuk melihat ukuran penuh.</p>
+  <a href="./Panduan%20Budidaya%20Kedelai%20Osoya%202.png" target="_blank" rel="noopener">
+   <img src="./Panduan%20Budidaya%20Kedelai%20Osoya%202.png" alt="Poster SOP Budidaya Kedelai Osoya 2" style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);" onerror="this.style.display='none';document.getElementById('sopImageError').classList.remove('hidden');">
+  </a>
+  <p id="sopImageError" class="notice hidden">Poster belum ditemukan. Pastikan file <b>Panduan Budidaya Kedelai Osoya 2.png</b> sudah diunggah ke folder yang sama dengan index.html di GitHub.</p>
+  <p style="text-align:center;margin-top:15px">
+   <a href="./Panduan%20Budidaya%20Kedelai%20Osoya%202.png" download="SOP_Budidaya_Kedelai.png">⬇ Download Poster SOP</a>
+  </p>
+ </section>
 
  <div class="notice">
   <strong>Perhatian:</strong> Gejala yang mirip dapat disebabkan oleh organisme berbeda atau faktor lingkungan. Pastikan diagnosis sebelum melakukan pengendalian. Informasi pestisida merupakan referensi bahan aktif, bukan petunjuk dosis atau jaminan bahwa setiap produk terdaftar untuk kedelai.
@@ -431,6 +449,8 @@ const categories=document.getElementById("categories");
 const resultTitle=document.getElementById("resultTitle");
 const count=document.getElementById("count");
 const backCategory=document.getElementById("backCategory");
+const sopPanel=document.getElementById("sopPanel");
+const searchbox=document.querySelector(".searchbox");
 let currentCategory=null;
 
 const categoryNames={
@@ -554,6 +574,22 @@ function closeDetail(){
  }else{
   showCategories();
  }
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openSOP(){
+ home.classList.add("hidden");
+ detail.classList.remove("show");
+ searchbox.classList.add("hidden");
+ sopPanel.classList.add("show");
+ sopPanel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function closeSOP(){
+ sopPanel.classList.remove("show");
+ home.classList.remove("hidden");
+ searchbox.classList.remove("hidden");
+ showCategories();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
