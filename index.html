@@ -101,6 +101,11 @@ a{color:var(--green2)}
    </button>
 
    <button class="category-card" onclick="openCategory('benih')">
+    <button class="category-card" onclick="openAIScan()">
+  <span class="category-icon">📷</span>
+  <strong>AI Scan Tanaman</strong>
+  <small>Foto tanaman kedelai untuk mengidentifikasi dugaan hama, penyakit, dan gangguan pertumbuhan menggunakan AI.</small>
+</button>
     <span class="category-icon">🌱</span>
     <strong>Penyakit Benih</strong>
     <small>Busuk benih, jamur terbawa benih, rebah kecambah, dan gangguan perkecambahan.</small>
@@ -134,6 +139,39 @@ a{color:var(--green2)}
   <div id="detailContent"></div>
  </article>
 
+ <section class="panel" id="aiScanPanel">
+  <button class="back" onclick="closeAIScan()">← Kembali ke menu utama</button>
+
+  <h2 class="detail-title">📷 AI Scan Tanaman</h2>
+  <p class="hint">Ambil foto tanaman kedelai untuk mendapatkan analisis awal hama, penyakit, dan gangguan pertumbuhan.</p>
+
+  <div style="margin:18px 0;padding:15px;background:var(--line);border-radius:12px;">
+    <label for="aiPhoto"><strong>Pilih atau ambil foto tanaman</strong></label>
+    <input id="aiPhoto" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" style="display:block;width:100%;margin-top:12px;">
+    <img id="aiPreview" alt="Pratinjau foto tanaman" style="display:none;width:100%;height:auto;margin-top:15px;border-radius:10px;">
+  </div>
+
+  <button class="category-card" id="aiAnalyzeButton" onclick="analyzePlant()" style="width:100%;cursor:pointer;">
+    <span class="category-icon">🔍</span>
+    <strong>Analisis Foto dengan AI</strong>
+    <small>Kirim foto untuk mendapatkan dugaan diagnosis dan saran PHT.</small>
+  </button>
+
+  <div id="aiLoading" class="notice hidden" style="margin-top:15px;">
+    Foto sedang dianalisis oleh AI. Mohon tunggu...
+  </div>
+
+  <div id="aiResult" class="panel hidden" style="margin-top:18px;">
+    <h3>Hasil Analisis AI</h3>
+    <div id="aiResultText" style="white-space:pre-wrap;line-height:1.7;"></div>
+  </div>
+
+  <p id="aiError" class="notice hidden" style="margin-top:15px;"></p>
+
+  <p class="hint" style="margin-top:15px;">
+    Catatan: Hasil AI merupakan dugaan awal. Pastikan dengan pengamatan langsung sebelum melakukan pengendalian.
+  </p>
+</section>
  <section class="panel" id="sopPanel">
   <button class="back" onclick="closeSOP()">← Kembali ke menu utama</button>
   <h2 class="detail-title">SOP Budidaya Kedelai</h2>
@@ -463,7 +501,11 @@ const resultTitle=document.getElementById("resultTitle");
 const count=document.getElementById("count");
 const backCategory=document.getElementById("backCategory");
 const sopPanel=document.getElementById("sopPanel");
-const searchbox=document.querySelector(".searchbox");
+const aiScanPanel=document.getElementById("aiScanPanel");
+const aiResult=document.getElementById("aiResult");
+const aiError=document.getElementById("aiError");
+const aiLoading=document.getElementById("aiLoading");
+ const searchbox=document.querySelector(".searchbox");
 let currentCategory=null;
 
 const categoryNames={
@@ -606,7 +648,133 @@ function closeSOP(){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-search.addEventListener("input",renderSearch);
+function openAIScan(){
+ home.classList.add("hidden");
+ detail.classList.remove("show");
+ sopPanel.classList.remove("show");
+ searchbox.classList.add("hidden");
+ aiScanPanel.classList.add("show");
+
+ aiResult.classList.add("hidden");
+ aiError.classList.add("hidden");
+ aiLoading.classList.add("hidden");
+
+ aiScanPanel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function closeAIScan(){
+ aiScanPanel.classList.remove("show");
+ home.classList.remove("hidden");
+ searchbox.classList.remove("hidden");
+ showCategories();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+const aiPhotoInput = document.getElementById("aiPhoto");
+const aiPreviewImage = document.getElementById("aiPreview");
+
+aiPhotoInput.addEventListener("change", function() {
+  const file = this.files[0];
+
+  aiPreviewImage.style.display = "none";
+  document.getElementById("aiResult").classList.add("hidden");
+  document.getElementById("aiError").classList.add("hidden");
+
+  if (!file) return;
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    document.getElementById("aiError").textContent =
+      "Gunakan foto JPG, PNG, atau WEBP.";
+    document.getElementById("aiError").classList.remove("hidden");
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    document.getElementById("aiError").textContent =
+      "Ukuran foto maksimal 5 MB.";
+    document.getElementById("aiError").classList.remove("hidden");
+    this.value = "";
+    return;
+  }
+
+  aiPreviewImage.src = URL.createObjectURL(file);
+  aiPreviewImage.style.display = "block";
+});
+
+async function analyzePlant() {
+  const file = aiPhotoInput.files[0];
+  const loading = document.getElementById("aiLoading");
+  const result = document.getElementById("aiResult");
+  const resultText = document.getElementById("aiResultText");
+  const error = document.getElementById("aiError");
+  const button = document.getElementById("aiAnalyzeButton");
+
+  error.classList.add("hidden");
+  result.classList.add("hidden");
+
+  if (!file) {
+    error.textContent = "Silakan ambil atau pilih foto tanaman terlebih dahulu.";
+    error.classList.remove("hidden");
+    return;
+  }
+
+  loading.classList.remove("hidden");
+  button.disabled = true;
+
+  try {
+    const base64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        resolve(reader.result.split(",")[1]);
+      };
+
+      reader.onerror = () => reject(
+        new Error("Foto gagal dibaca. Silakan coba lagi.")
+      );
+
+      reader.readAsDataURL(file);
+    });
+
+    const response = await fetch(
+      "https://soybean-smartguard-ai.wlaksono935.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          imageBase64: base64,
+          mimeType: file.type
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.detail || data.error || "Analisis gagal.");
+    }
+
+    resultText.textContent = data.analysis;
+    result.classList.remove("hidden");
+    result.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } catch (err) {
+    error.textContent = "Gagal menganalisis foto: " + err.message;
+    error.classList.remove("hidden");
+
+  } finally {
+    loading.classList.add("hidden");
+    button.disabled = false;
+  }
+}
+
+ search.addEventListener("input",renderSearch);
 showCategories();
 count.textContent=entries.length+" informasi tersedia";
 </script>
