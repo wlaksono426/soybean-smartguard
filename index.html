@@ -86,27 +86,32 @@ a{color:var(--green2)}
    <span class="count" id="count"></span>
   </div>
   <div class="categories" id="categories">
-   <button class="category-card" onclick="openCategory('benih')">
-    <span class="category-icon">🌱</span>
-    <strong>Penyakit Benih</strong>
-    <small>Busuk benih, jamur terbawa benih, rebah kecambah, dan gangguan perkecambahan.</small>
-   </button>
-   <button class="category-card" onclick="openCategory('penyakit')">
-    <span class="category-icon">🍃</span>
-    <strong>Penyakit Tanaman Kedelai</strong>
-    <small>Penyakit akar, batang, daun, polong, dan biji.</small>
-   </button>
-   <button class="category-card" onclick="openCategory('hama')">
-    <span class="category-icon">🐛</span>
-    <strong>Hama Tanaman Kedelai</strong>
-    <small>Hama daun, batang, akar, bunga, dan polong.</small>
-   </button>
+
    <button class="category-card" onclick="openSOP()">
     <span class="category-icon">📖</span>
     <strong>SOP Budidaya Kedelai</strong>
     <small>Panduan visual tahapan budidaya kedelai AIO.</small>
    </button>
-  </div>
+
+   <button class="category-card" onclick="openCategory('benih')">
+    <span class="category-icon">🌱</span>
+    <strong>Penyakit Benih</strong>
+    <small>Busuk benih, jamur terbawa benih, rebah kecambah, dan gangguan perkecambahan.</small>
+   </button>
+
+   <button class="category-card" onclick="openCategory('penyakit')">
+    <span class="category-icon">🍃</span>
+    <strong>Penyakit Tanaman Kedelai</strong>
+    <small>Penyakit akar, batang, daun, polong, dan biji.</small>
+   </button>
+
+   <button class="category-card" onclick="openCategory('hama')">
+    <span class="category-icon">🐛</span>
+    <strong>Hama Tanaman Kedelai</strong>
+    <small>Hama daun, batang, akar, bunga, dan polong.</small>
+   </button>
+
+</div>
   <div class="results" id="results"></div>
   <div class="empty hidden" id="empty">
    <strong>Belum ditemukan.</strong>
