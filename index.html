@@ -659,6 +659,7 @@ function openAIScan(){
  aiScanPanel.classList.add("show");
 
  aiResult.classList.add("hidden");
+ result.classList.remove("show");
  aiError.classList.add("hidden");
  aiLoading.classList.add("hidden");
 
@@ -762,6 +763,7 @@ async function analyzePlant() {
 
     resultText.textContent = data.analysis;
     result.classList.remove("hidden");
+   result.classList.add("show");
     result.scrollIntoView({
       behavior: "smooth",
       block: "start"
