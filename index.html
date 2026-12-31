@@ -707,7 +707,7 @@ aiPhotoInput.addEventListener("change", function() {
 });
 
 async function analyzePlant() {
-  const file = aiPhotoInput.files[0];
+  const file = document.getElementById("aiPhoto").files[0];
   const loading = document.getElementById("aiLoading");
   const result = document.getElementById("aiResult");
   const resultText = document.getElementById("aiResultText");
@@ -715,11 +715,14 @@ async function analyzePlant() {
   const button = document.getElementById("aiAnalyzeButton");
 
   error.classList.add("hidden");
+  error.style.display = "none";
   result.classList.add("hidden");
+  result.classList.remove("show");
 
   if (!file) {
-    error.textContent = "Silakan ambil atau pilih foto tanaman terlebih dahulu.";
+    error.textContent = "Silakan pilih foto tanaman terlebih dahulu.";
     error.classList.remove("hidden");
+    error.style.display = "block";
     return;
   }
 
@@ -729,15 +732,8 @@ async function analyzePlant() {
   try {
     const base64 = await new Promise((resolve, reject) => {
       const reader = new FileReader();
-
-      reader.onload = () => {
-        resolve(reader.result.split(",")[1]);
-      };
-
-      reader.onerror = () => reject(
-        new Error("Foto gagal dibaca. Silakan coba lagi.")
-      );
-
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onerror = () => reject(new Error("Foto gagal dibaca."));
       reader.readAsDataURL(file);
     });
 
@@ -745,9 +741,7 @@ async function analyzePlant() {
       "https://soybean-smartguard-ai.wlaksono935.workers.dev",
       {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+        headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
           imageBase64: base64,
           mimeType: file.type
@@ -755,23 +749,34 @@ async function analyzePlant() {
       }
     );
 
-    const data = await response.json();
+    const raw = await response.text();
+    let data;
+
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      throw new Error("Respons server bukan JSON: " + raw.substring(0, 300));
+    }
 
     if (!response.ok || !data.success) {
-      throw new Error(data.detail || data.error || "Analisis gagal.");
+      throw new Error(
+        data.detail || data.error || "Server tidak memberikan hasil analisis."
+      );
+    }
+
+    if (!data.analysis) {
+      throw new Error("Jawaban AI kosong.");
     }
 
     resultText.textContent = data.analysis;
     result.classList.remove("hidden");
-   result.classList.add("show");
-    result.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+    result.classList.add("show");
+    result.style.display = "block";
 
   } catch (err) {
-    error.textContent = "Gagal menganalisis foto: " + err.message;
+    error.textContent = "Gagal menganalisis: " + err.message;
     error.classList.remove("hidden");
+    error.style.display = "block";
 
   } finally {
     loading.classList.add("hidden");
